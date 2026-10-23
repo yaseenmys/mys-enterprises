@@ -8,6 +8,10 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    
+    <!-- GSAP for Magnetic Buttons -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
     <script>
         tailwind.config = {
             theme: {
@@ -29,6 +33,12 @@
     </script>
     <style>
         * { box-sizing: border-box; }
+        
+        /* Hide default cursor on desktop */
+        @media (min-width: 1024px) {
+            body, a, button { cursor: none; }
+        }
+
         body {
             font-family: 'Inter', sans-serif;
             background: #07090e;
@@ -37,8 +47,64 @@
             -webkit-font-smoothing: antialiased;
             position: relative;
         }
+
+        /* ✅ NAYA: Film Grain / Noise Texture */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* ✅ NAYA: Custom Glowing Cursor */
+        .cursor-dot, .cursor-outline {
+            position: fixed;
+            top: 0; left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        .cursor-dot {
+            width: 8px; height: 8px;
+            background-color: #f59e0b;
+            box-shadow: 0 0 10px #f59e0b;
+        }
+        .cursor-outline {
+            width: 40px; height: 40px;
+            border: 1px solid rgba(245, 158, 11, 0.5);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+        .cursor-outline.hovering {
+            width: 60px; height: 60px;
+            background-color: rgba(245, 158, 11, 0.1);
+        }
+
         .display { font-family: 'Space Grotesk', sans-serif; }
         .serif { font-family: 'Instrument Serif', serif; font-weight: 400; }
+
+        /* ✅ NAYA: Shimmer Text */
+        .shimmer-text {
+            background: linear-gradient(90deg, #f59e0b 0%, #ffffff 50%, #f59e0b 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shimmer 4s linear infinite;
+        }
+        @keyframes shimmer { to { background-position: 200% center; } }
+
+        /* ✅ NAYA: Magnetic Button */
+        .magnetic-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+            will-change: transform;
+        }
 
         .scene { perspective: 1200px; perspective-origin: 50% 50%; }
         .card-3d {
@@ -176,6 +242,11 @@
 
         @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
         .marquee { animation: marquee 30s linear infinite; }
+        
+        /* Infinite Client Marquee */
+        @keyframes marquee-slow { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+        .marquee-slow { animation: marquee-slow 40s linear infinite; }
+        .marquee-slow:hover { animation-play-state: paused; }
 
         .icon-box {
             width: 56px; height: 56px;
@@ -448,6 +519,10 @@
 </head>
 <body>
 
+    <!-- ✅ NAYA: Custom Cursor Elements -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+
     <!-- ============ FIXED FLOATING WHATSAPP BUTTON ============ -->
     <a href="https://wa.me/923128609955?text=Assalam%20o%20Alaikum%20MYS%20Enterprises!%20Mujhe%20aap%20ki%20services%20ke%20baare%20mein%20maloomat%20chahiye." 
        target="_blank" 
@@ -481,7 +556,7 @@
                 <a href="#contact" class="text-gray-400 hover:text-accent transition">Contact</a>
             </nav>
 
-            <a href="tel:03128609955" class="btn-3d bg-accent text-ink font-bold px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm whitespace-nowrap">
+            <a href="tel:03128609955" class="btn-3d magnetic-btn bg-accent text-ink font-bold px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm whitespace-nowrap">
                 <i class="fa-solid fa-phone mr-2"></i>0312-8609955
             </a>
         </div>
@@ -491,23 +566,18 @@
     <section id="home" class="relative py-24 lg:py-32 overflow-hidden scene">
         <div class="grid-3d"></div>
         
-        <div class="particle" style="top: 80%; left: 10%; animation-delay: 0s;"></div>
-        <div class="particle" style="top: 70%; left: 30%; animation-delay: 1s;"></div>
-        <div class="particle" style="top: 90%; left: 50%; animation-delay: 2s;"></div>
-        <div class="particle" style="top: 60%; left: 70%; animation-delay: 3s;"></div>
-        <div class="particle" style="top: 85%; left: 85%; animation-delay: 4s;"></div>
-
-        <div class="absolute top-32 left-10 float-3d hidden lg:block"><div class="cube"></div></div>
-        <div class="absolute top-48 right-20 float-3d hidden lg:block"><div class="sphere"></div></div>
-        <div class="absolute bottom-32 left-1/4 float-3d hidden lg:block"><div class="sphere" style="width:70px;height:70px;"></div></div>
-        <div class="absolute top-40 left-1/2 float-3d hidden lg:block"><div class="ring-3d"></div></div>
+        <!-- Parallax Floating Elements -->
+        <div class="absolute top-32 left-10 float-3d hidden lg:block" data-speed="0.1"><div class="cube"></div></div>
+        <div class="absolute top-48 right-20 float-3d hidden lg:block" data-speed="0.15"><div class="sphere"></div></div>
+        <div class="absolute bottom-32 left-1/4 float-3d hidden lg:block" data-speed="0.08"><div class="sphere" style="width:70px;height:70px;"></div></div>
+        <div class="absolute top-40 left-1/2 float-3d hidden lg:block" data-speed="0.12"><div class="ring-3d"></div></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
             <div class="grid lg:grid-cols-2 gap-12 items-center">
                 <div class="fade-left">
                     <div class="mb-6">
                         <h2 class="display text-xl sm:text-2xl lg:text-3xl font-black text-white tracking-wider text-3d whitespace-nowrap">
-                            MYS <span class="gradient-text">ENTERPRISES</span>
+                            MYS <span class="gradient-text shimmer-text">ENTERPRISES</span>
                         </h2>
                         <p class="text-accent text-[10px] sm:text-xs tracking-[0.4em] uppercase font-bold mt-2">
                             <i class="fa-solid fa-gem mr-2"></i>Creative & Design Hub
@@ -521,29 +591,30 @@
 
                     <h1 class="display text-4xl sm:text-5xl lg:text-7xl font-black text-white leading-tight mb-6 text-3d">
                         Design That<br>
-                        <span class="gradient-text">Inspires.</span><br>
+                        <span class="gradient-text shimmer-text">Inspires.</span><br>
                         Software That<br>
-                        <span class="gradient-text">Delivers.</span>
+                        <span class="gradient-text shimmer-text">Delivers.</span>
                     </h1>
                     <p class="text-gray-400 text-base sm:text-lg mb-8 max-w-lg">
                         Professional Graphic Design, 3D Jewelry CAD, and Premium Software — CorelDRAW, Photoshop, MatrixGold, Rhino 7 & more.
                     </p>
                     <div class="flex flex-wrap gap-4 mb-12">
-                        <a href="#software" class="btn-3d bg-accent text-ink font-bold px-6 sm:px-8 py-3 sm:py-4 rounded-xl text-sm sm:text-base">
+                        <a href="#software" class="btn-3d magnetic-btn bg-accent text-ink font-bold px-6 sm:px-8 py-3 sm:py-4 rounded-xl text-sm sm:text-base">
                             <i class="fa-solid fa-rocket mr-2"></i>Explore Software
                         </a>
-                        <a href="https://wa.me/923128609955" target="_blank" class="glass-3d card-3d text-white font-bold px-6 sm:px-8 py-3 sm:py-4 rounded-xl text-sm sm:text-base">
+                        <a href="https://wa.me/923128609955" target="_blank" class="glass-3d card-3d text-white font-bold px-6 sm:px-8 py-3 sm:py-4 rounded-xl text-sm sm:text-base magnetic-btn">
                             <i class="fa-brands fa-whatsapp mr-2 text-green-400"></i>WhatsApp Now
                         </a>
                     </div>
 
+                    <!-- ✅ NAYA: Count-Up Stats -->
                     <div class="grid grid-cols-3 gap-2 sm:gap-4 max-w-md">
                         <div class="glass-3d card-3d rounded-2xl p-3 sm:p-4 text-center overflow-hidden">
-                            <div class="text-base sm:text-2xl font-black text-accent leading-tight">1000+</div>
+                            <div class="text-base sm:text-2xl font-black text-accent leading-tight count-up" data-target="1000">0</div>
                             <div class="text-[9px] sm:text-xs text-gray-500 mt-1">Projects</div>
                         </div>
                         <div class="glass-3d card-3d rounded-2xl p-3 sm:p-4 text-center overflow-hidden">
-                            <div class="text-base sm:text-2xl font-black text-accent leading-tight">5000+</div>
+                            <div class="text-base sm:text-2xl font-black text-accent leading-tight count-up" data-target="5000">0</div>
                             <div class="text-[9px] sm:text-xs text-gray-500 mt-1">Clients</div>
                         </div>
                         <div class="glass-3d card-3d rounded-2xl p-3 sm:p-4 text-center overflow-hidden">
@@ -554,7 +625,7 @@
                 </div>
 
                 <div class="relative hidden lg:flex items-center justify-center fade-right" style="height: 500px;">
-                    <div class="diamond-wrapper">
+                    <div class="diamond-wrapper" data-speed="0.2">
                         <div class="diamond-glow"></div>
                         <div class="diamond-3d">
                             <div class="diamond-face"></div>
@@ -592,25 +663,31 @@
         </div>
     </section>
 
-    <!-- ============ TRUST STATS BAR ============ -->
+    <!-- ============ TRUST STATS BAR (With Count-Up) ============ -->
     <section class="py-14 border-b border-white/5">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 fade-up">
                 <div class="text-center">
-                    <div class="text-3xl sm:text-4xl font-black text-accent mb-1">1000+</div>
+                    <div class="text-3xl sm:text-4xl font-black text-accent mb-1">
+                        <span class="count-up" data-target="1000">0</span>+
+                    </div>
                     <div class="text-xs sm:text-sm text-gray-500 uppercase tracking-widest">Projects Done</div>
                 </div>
                 <div class="text-center">
-                    <div class="text-3xl sm:text-4xl font-black text-accent mb-1">5000+</div>
+                    <div class="text-3xl sm:text-4xl font-black text-accent mb-1">
+                        <span class="count-up" data-target="5000">0</span>+
+                    </div>
                     <div class="text-xs sm:text-sm text-gray-500 uppercase tracking-widest">Happy Clients</div>
                 </div>
                 <div class="text-center">
-                    <div class="text-3xl sm:text-4xl font-black text-accent mb-1">20+</div>
+                    <div class="text-3xl sm:text-4xl font-black text-accent mb-1">
+                        <span class="count-up" data-target="20">0</span>+
+                    </div>
                     <div class="text-xs sm:text-sm text-gray-500 uppercase tracking-widest">Software Titles</div>
                 </div>
                 <div class="text-center">
                     <div class="text-3xl sm:text-4xl font-black text-accent mb-1">4.9★</div>
-                    <div class="text-xs sm:text-sm text-gray-500 uppercase tracking-widest">Client Rating</div>
+                    <div class="text-xs sm:text-sm text-gray-500 tracking-widest">Client Rating</div>
                 </div>
             </div>
         </div>
@@ -752,6 +829,7 @@
             </div>
 
             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                <!-- 1. CorelDRAW -->
                 <div class="glass-3d card-3d rounded-2xl p-7 fade-up">
                     <div class="flex items-start justify-between mb-5">
                         <div class="icon-box bg-green-500/10 text-green-400"><i class="fa-solid fa-pen-nib"></i></div>
@@ -759,9 +837,10 @@
                     </div>
                     <h3 class="text-lg font-bold text-white mb-2">CorelDRAW Graphics Suite</h3>
                     <p class="text-gray-500 text-sm mb-5">Vector illustration & photo editing tools.</p>
-                    <a href="https://wa.me/923128609955?text=I%20want%20CorelDRAW" target="_blank" class="block text-center bg-accent hover:bg-accentHover text-ink font-bold py-3 rounded-xl transition"><i class="fa-solid fa-download mr-2"></i>Get Now</a>
+                    <a href="https://wa.me/923128609955?text=I%20want%20CorelDRAW" target="_blank" class="magnetic-btn block text-center bg-accent hover:bg-accentHover text-ink font-bold py-3 rounded-xl transition"><i class="fa-solid fa-download mr-2"></i>Get Now</a>
                 </div>
 
+                <!-- 2. Photoshop -->
                 <div class="glass-3d card-3d rounded-2xl p-7 fade-up d-1">
                     <div class="flex items-start justify-between mb-5">
                         <div class="ps-icon">Ps</div>
@@ -769,9 +848,10 @@
                     </div>
                     <h3 class="text-lg font-bold text-white mb-2">Adobe Photoshop</h3>
                     <p class="text-gray-500 text-sm mb-5">Professional photo editing suite.</p>
-                    <a href="https://wa.me/923128609955?text=I%20want%20Photoshop" target="_blank" class="block text-center bg-accent hover:bg-accentHover text-ink font-bold py-3 rounded-xl transition"><i class="fa-solid fa-download mr-2"></i>Get Now</a>
+                    <a href="https://wa.me/923128609955?text=I%20want%20Photoshop" target="_blank" class="magnetic-btn block text-center bg-accent hover:bg-accentHover text-ink font-bold py-3 rounded-xl transition"><i class="fa-solid fa-download mr-2"></i>Get Now</a>
                 </div>
 
+                <!-- 3. MatrixGold -->
                 <div class="glass-3d card-3d rounded-2xl p-7 fade-up d-2">
                     <div class="flex items-start justify-between mb-5">
                         <div class="icon-box bg-accent/10 text-accent"><i class="fa-solid fa-gem"></i></div>
@@ -779,27 +859,30 @@
                     </div>
                     <h3 class="text-lg font-bold text-white mb-2">MatrixGold / Matrix 9</h3>
                     <p class="text-gray-500 text-sm mb-5">Advanced jewelry CAD software.</p>
-                    <a href="https://wa.me/923128609955?text=I%20want%20MatrixGold" target="_blank" class="block text-center bg-accent hover:bg-accentHover text-ink font-bold py-3 rounded-xl transition"><i class="fa-solid fa-download mr-2"></i>Get Now</a>
+                    <a href="https://wa.me/923128609955?text=I%20want%20MatrixGold" target="_blank" class="magnetic-btn block text-center bg-accent hover:bg-accentHover text-ink font-bold py-3 rounded-xl transition"><i class="fa-solid fa-download mr-2"></i>Get Now</a>
                 </div>
 
+                <!-- 4. Rhino 7 -->
                 <div class="glass-3d card-3d rounded-2xl p-7 fade-up d-3">
                     <div class="flex items-start justify-between mb-5">
                         <div class="icon-box bg-amber-500/10 text-amber-400"><i class="fa-solid fa-cube"></i></div>
                     </div>
                     <h3 class="text-lg font-bold text-white mb-2">Rhino 7</h3>
                     <p class="text-gray-500 text-sm mb-5">3D modeling & rendering suite.</p>
-                    <a href="https://wa.me/923128609955?text=I%20want%20Rhino%207" target="_blank" class="block text-center bg-accent hover:bg-accentHover text-ink font-bold py-3 rounded-xl transition"><i class="fa-solid fa-download mr-2"></i>Get Now</a>
+                    <a href="https://wa.me/923128609955?text=I%20want%20Rhino%207" target="_blank" class="magnetic-btn block text-center bg-accent hover:bg-accentHover text-ink font-bold py-3 rounded-xl transition"><i class="fa-solid fa-download mr-2"></i>Get Now</a>
                 </div>
 
+                <!-- 5. Blender -->
                 <div class="glass-3d card-3d rounded-2xl p-7 fade-up d-3">
                     <div class="flex items-start justify-between mb-5">
                         <div class="icon-box bg-orange-500/10 text-orange-400"><i class="fa-solid fa-cubes"></i></div>
                     </div>
                     <h3 class="text-lg font-bold text-white mb-2">Blender</h3>
                     <p class="text-gray-500 text-sm mb-5">Open-source 3D creation suite.</p>
-                    <a href="https://wa.me/923128609955?text=I%20want%20Blender" target="_blank" class="block text-center bg-accent hover:bg-accentHover text-ink font-bold py-3 rounded-xl transition"><i class="fa-solid fa-download mr-2"></i>Get Now</a>
+                    <a href="https://wa.me/923128609955?text=I%20want%20Blender" target="_blank" class="magnetic-btn block text-center bg-accent hover:bg-accentHover text-ink font-bold py-3 rounded-xl transition"><i class="fa-solid fa-download mr-2"></i>Get Now</a>
                 </div>
 
+                <!-- 6. Custom -->
                 <div class="glass-3d card-3d rounded-2xl p-7 fade-up d-4">
                     <div class="flex items-start justify-between mb-5">
                         <div class="icon-box bg-cyan-500/10 text-cyan-400"><i class="fa-solid fa-laptop-code"></i></div>
@@ -807,9 +890,10 @@
                     </div>
                     <h3 class="text-lg font-bold text-white mb-2">Custom Utilities</h3>
                     <p class="text-gray-500 text-sm mb-5">Customized software packages.</p>
-                    <a href="https://wa.me/923128609955?text=I%20want%20Custom%20Software" target="_blank" class="block text-center bg-accent hover:bg-accentHover text-ink font-bold py-3 rounded-xl transition"><i class="fa-solid fa-download mr-2"></i>Get Now</a>
+                    <a href="https://wa.me/923128609955?text=I%20want%20Custom%20Software" target="_blank" class="magnetic-btn block text-center bg-accent hover:bg-accentHover text-ink font-bold py-3 rounded-xl transition"><i class="fa-solid fa-download mr-2"></i>Get Now</a>
                 </div>
 
+                <!-- 7. Illustrator -->
                 <div class="glass-3d card-3d rounded-2xl p-7 fade-up d-4">
                     <div class="flex items-start justify-between mb-5">
                         <div class="adobe-icon adobe-ai">Ai</div>
@@ -817,9 +901,10 @@
                     </div>
                     <h3 class="text-lg font-bold text-white mb-2">Adobe Illustrator</h3>
                     <p class="text-gray-500 text-sm mb-5">Professional vector graphics editor for logos & illustrations.</p>
-                    <a href="https://wa.me/923128609955?text=I%20want%20Illustrator" target="_blank" class="block text-center bg-accent hover:bg-accentHover text-ink font-bold py-3 rounded-xl transition"><i class="fa-solid fa-download mr-2"></i>Get Now</a>
+                    <a href="https://wa.me/923128609955?text=I%20want%20Illustrator" target="_blank" class="magnetic-btn block text-center bg-accent hover:bg-accentHover text-ink font-bold py-3 rounded-xl transition"><i class="fa-solid fa-download mr-2"></i>Get Now</a>
                 </div>
 
+                <!-- 8. AutoCAD -->
                 <div class="glass-3d card-3d rounded-2xl p-7 fade-up d-4">
                     <div class="flex items-start justify-between mb-5">
                         <div class="icon-box bg-red-500/10 text-red-400"><i class="fa-solid fa-drafting-compass"></i></div>
@@ -827,9 +912,10 @@
                     </div>
                     <h3 class="text-lg font-bold text-white mb-2">AutoCAD</h3>
                     <p class="text-gray-500 text-sm mb-5">Industry-standard 2D & 3D design and drafting software.</p>
-                    <a href="https://wa.me/923128609955?text=I%20want%20AutoCAD" target="_blank" class="block text-center bg-accent hover:bg-accentHover text-ink font-bold py-3 rounded-xl transition"><i class="fa-solid fa-download mr-2"></i>Get Now</a>
+                    <a href="https://wa.me/923128609955?text=I%20want%20AutoCAD" target="_blank" class="magnetic-btn block text-center bg-accent hover:bg-accentHover text-ink font-bold py-3 rounded-xl transition"><i class="fa-solid fa-download mr-2"></i>Get Now</a>
                 </div>
 
+                <!-- 9. Office 365 -->
                 <div class="glass-3d card-3d rounded-2xl p-7 fade-up d-4">
                     <div class="flex items-start justify-between mb-5">
                         <div class="icon-box bg-blue-500/10 text-blue-400"><i class="fa-solid fa-file-word"></i></div>
@@ -837,9 +923,10 @@
                     </div>
                     <h3 class="text-lg font-bold text-white mb-2">MS Office 365</h3>
                     <p class="text-gray-500 text-sm mb-5">Word, Excel, PowerPoint — complete office productivity suite.</p>
-                    <a href="https://wa.me/923128609955?text=I%20want%20Office%20365" target="_blank" class="block text-center bg-accent hover:bg-accentHover text-ink font-bold py-3 rounded-xl transition"><i class="fa-solid fa-download mr-2"></i>Get Now</a>
+                    <a href="https://wa.me/923128609955?text=I%20want%20Office%20365" target="_blank" class="magnetic-btn block text-center bg-accent hover:bg-accentHover text-ink font-bold py-3 rounded-xl transition"><i class="fa-solid fa-download mr-2"></i>Get Now</a>
                 </div>
 
+                <!-- 10. Windows -->
                 <div class="glass-3d card-3d rounded-2xl p-7 fade-up d-4">
                     <div class="flex items-start justify-between mb-5">
                         <div class="icon-box bg-cyan-500/10 text-cyan-400"><i class="fa-brands fa-windows"></i></div>
@@ -847,9 +934,10 @@
                     </div>
                     <h3 class="text-lg font-bold text-white mb-2">Windows 10 / 11 Pro</h3>
                     <p class="text-gray-500 text-sm mb-5">Genuine Windows activation keys for all editions.</p>
-                    <a href="https://wa.me/923128609955?text=I%20want%20Windows" target="_blank" class="block text-center bg-accent hover:bg-accentHover text-ink font-bold py-3 rounded-xl transition"><i class="fa-solid fa-download mr-2"></i>Get Now</a>
+                    <a href="https://wa.me/923128609955?text=I%20want%20Windows" target="_blank" class="magnetic-btn block text-center bg-accent hover:bg-accentHover text-ink font-bold py-3 rounded-xl transition"><i class="fa-solid fa-download mr-2"></i>Get Now</a>
                 </div>
 
+                <!-- 11. Premiere Pro -->
                 <div class="glass-3d card-3d rounded-2xl p-7 fade-up d-4">
                     <div class="flex items-start justify-between mb-5">
                         <div class="adobe-icon adobe-pr">Pr</div>
@@ -857,9 +945,10 @@
                     </div>
                     <h3 class="text-lg font-bold text-white mb-2">Premiere Pro</h3>
                     <p class="text-gray-500 text-sm mb-5">Professional video editing software for all creators.</p>
-                    <a href="https://wa.me/923128609955?text=I%20want%20Premiere%20Pro" target="_blank" class="block text-center bg-accent hover:bg-accentHover text-ink font-bold py-3 rounded-xl transition"><i class="fa-solid fa-download mr-2"></i>Get Now</a>
+                    <a href="https://wa.me/923128609955?text=I%20want%20Premiere%20Pro" target="_blank" class="magnetic-btn block text-center bg-accent hover:bg-accentHover text-ink font-bold py-3 rounded-xl transition"><i class="fa-solid fa-download mr-2"></i>Get Now</a>
                 </div>
 
+                <!-- 12. After Effects -->
                 <div class="glass-3d card-3d rounded-2xl p-7 fade-up d-4">
                     <div class="flex items-start justify-between mb-5">
                         <div class="icon-box bg-pink-500/10 text-pink-400"><i class="fa-solid fa-wand-sparkles"></i></div>
@@ -867,9 +956,10 @@
                     </div>
                     <h3 class="text-lg font-bold text-white mb-2">After Effects</h3>
                     <p class="text-gray-500 text-sm mb-5">Motion graphics and visual effects software.</p>
-                    <a href="https://wa.me/923128609955?text=I%20want%20After%20Effects" target="_blank" class="block text-center bg-accent hover:bg-accentHover text-ink font-bold py-3 rounded-xl transition"><i class="fa-solid fa-download mr-2"></i>Get Now</a>
+                    <a href="https://wa.me/923128609955?text=I%20want%20After%20Effects" target="_blank" class="magnetic-btn block text-center bg-accent hover:bg-accentHover text-ink font-bold py-3 rounded-xl transition"><i class="fa-solid fa-download mr-2"></i>Get Now</a>
                 </div>
 
+                <!-- 13. Figma Pro -->
                 <div class="glass-3d card-3d rounded-2xl p-7 fade-up d-4">
                     <div class="flex items-start justify-between mb-5">
                         <div class="icon-box bg-teal-500/10 text-teal-400"><i class="fa-brands fa-figma"></i></div>
@@ -877,9 +967,10 @@
                     </div>
                     <h3 class="text-lg font-bold text-white mb-2">Figma Pro</h3>
                     <p class="text-gray-500 text-sm mb-5">Collaborative interface design tool for modern teams.</p>
-                    <a href="https://wa.me/923128609955?text=I%20want%20Figma%20Pro" target="_blank" class="block text-center bg-accent hover:bg-accentHover text-ink font-bold py-3 rounded-xl transition"><i class="fa-solid fa-download mr-2"></i>Get Now</a>
+                    <a href="https://wa.me/923128609955?text=I%20want%20Figma%20Pro" target="_blank" class="magnetic-btn block text-center bg-accent hover:bg-accentHover text-ink font-bold py-3 rounded-xl transition"><i class="fa-solid fa-download mr-2"></i>Get Now</a>
                 </div>
 
+                <!-- 14. Canva Pro -->
                 <div class="glass-3d card-3d rounded-2xl p-7 fade-up d-4">
                     <div class="flex items-start justify-between mb-5">
                         <div class="icon-box bg-cyan-500/10 text-cyan-400"><i class="fa-solid fa-palette"></i></div>
@@ -887,9 +978,10 @@
                     </div>
                     <h3 class="text-lg font-bold text-white mb-2">Canva Pro</h3>
                     <p class="text-gray-500 text-sm mb-5">Easy design tool with premium templates and assets.</p>
-                    <a href="https://wa.me/923128609955?text=I%20want%20Canva%20Pro" target="_blank" class="block text-center bg-accent hover:bg-accentHover text-ink font-bold py-3 rounded-xl transition"><i class="fa-solid fa-download mr-2"></i>Get Now</a>
+                    <a href="https://wa.me/923128609955?text=I%20want%20Canva%20Pro" target="_blank" class="magnetic-btn block text-center bg-accent hover:bg-accentHover text-ink font-bold py-3 rounded-xl transition"><i class="fa-solid fa-download mr-2"></i>Get Now</a>
                 </div>
 
+                <!-- 15. ZBrush -->
                 <div class="glass-3d card-3d rounded-2xl p-7 fade-up d-4">
                     <div class="flex items-start justify-between mb-5">
                         <div class="icon-box bg-orange-500/10 text-orange-400"><i class="fa-solid fa-cubes"></i></div>
@@ -897,7 +989,7 @@
                     </div>
                     <h3 class="text-lg font-bold text-white mb-2">ZBrush</h3>
                     <p class="text-gray-500 text-sm mb-5">Digital sculpting tool for 3D artists and designers.</p>
-                    <a href="https://wa.me/923128609955?text=I%20want%20ZBrush" target="_blank" class="block text-center bg-accent hover:bg-accentHover text-ink font-bold py-3 rounded-xl transition"><i class="fa-solid fa-download mr-2"></i>Get Now</a>
+                    <a href="https://wa.me/923128609955?text=I%20want%20ZBrush" target="_blank" class="magnetic-btn block text-center bg-accent hover:bg-accentHover text-ink font-bold py-3 rounded-xl transition"><i class="fa-solid fa-download mr-2"></i>Get Now</a>
                 </div>
             </div>
         </div>
@@ -1038,7 +1130,7 @@
             </div>
 
             <div class="text-center mt-12 fade-up">
-                <a href="https://wa.me/923128609955?text=Show%20me%20your%20full%20portfolio" target="_blank" class="glass-3d card-3d inline-flex items-center gap-2 text-white font-bold px-8 py-4 rounded-xl">
+                <a href="https://wa.me/923128609955?text=Show%20me%20your%20full%20portfolio" target="_blank" class="magnetic-btn glass-3d card-3d inline-flex items-center gap-2 text-white font-bold px-8 py-4 rounded-xl">
                     <i class="fa-brands fa-whatsapp text-green-400"></i>
                     See Full Portfolio on WhatsApp
                 </a>
@@ -1091,34 +1183,63 @@
         </div>
     </section>
 
-    <!-- ============ CLIENTS WALL ============ -->
-    <section class="py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="text-center mb-10 fade-up">
+    <!-- ============ CLIENTS WALL (Infinite Marquee) ============ -->
+    <section class="py-16 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 mb-10">
+            <div class="text-center fade-up">
                 <span class="text-gray-500 text-xs font-bold tracking-[0.3em] uppercase">Trusted By Leading Brands</span>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 items-center fade-up">
-                <div class="glass-3d rounded-2xl p-6 text-center card-3d">
+        </div>
+        <!-- ✅ NAYA: Infinite Marquee -->
+        <div class="relative w-full overflow-hidden">
+            <div class="marquee-slow flex gap-6 items-center w-max">
+                <!-- Set 1 -->
+                <div class="glass-3d rounded-2xl p-6 text-center card-3d w-48">
                     <i class="fa-solid fa-crown text-accent text-3xl mb-2"></i>
                     <div class="text-xs text-gray-400 font-semibold">Jewelry Co.</div>
                 </div>
-                <div class="glass-3d rounded-2xl p-6 text-center card-3d">
+                <div class="glass-3d rounded-2xl p-6 text-center card-3d w-48">
                     <i class="fa-solid fa-gem text-accent text-3xl mb-2"></i>
                     <div class="text-xs text-gray-400 font-semibold">Diamond Hub</div>
                 </div>
-                <div class="glass-3d rounded-2xl p-6 text-center card-3d">
+                <div class="glass-3d rounded-2xl p-6 text-center card-3d w-48">
                     <i class="fa-solid fa-palette text-accent text-3xl mb-2"></i>
                     <div class="text-xs text-gray-400 font-semibold">Design Studio</div>
                 </div>
-                <div class="glass-3d rounded-2xl p-6 text-center card-3d">
+                <div class="glass-3d rounded-2xl p-6 text-center card-3d w-48">
                     <i class="fa-solid fa-cube text-accent text-3xl mb-2"></i>
                     <div class="text-xs text-gray-400 font-semibold">3D Works</div>
                 </div>
-                <div class="glass-3d rounded-2xl p-6 text-center card-3d">
+                <div class="glass-3d rounded-2xl p-6 text-center card-3d w-48">
                     <i class="fa-solid fa-star text-accent text-3xl mb-2"></i>
                     <div class="text-xs text-gray-400 font-semibold">Star Studio</div>
                 </div>
-                <div class="glass-3d rounded-2xl p-6 text-center card-3d">
+                <div class="glass-3d rounded-2xl p-6 text-center card-3d w-48">
+                    <i class="fa-solid fa-fire text-accent text-3xl mb-2"></i>
+                    <div class="text-xs text-gray-400 font-semibold">Fire Brands</div>
+                </div>
+                <!-- Set 2 (Duplicate for seamless loop) -->
+                <div class="glass-3d rounded-2xl p-6 text-center card-3d w-48">
+                    <i class="fa-solid fa-crown text-accent text-3xl mb-2"></i>
+                    <div class="text-xs text-gray-400 font-semibold">Jewelry Co.</div>
+                </div>
+                <div class="glass-3d rounded-2xl p-6 text-center card-3d w-48">
+                    <i class="fa-solid fa-gem text-accent text-3xl mb-2"></i>
+                    <div class="text-xs text-gray-400 font-semibold">Diamond Hub</div>
+                </div>
+                <div class="glass-3d rounded-2xl p-6 text-center card-3d w-48">
+                    <i class="fa-solid fa-palette text-accent text-3xl mb-2"></i>
+                    <div class="text-xs text-gray-400 font-semibold">Design Studio</div>
+                </div>
+                <div class="glass-3d rounded-2xl p-6 text-center card-3d w-48">
+                    <i class="fa-solid fa-cube text-accent text-3xl mb-2"></i>
+                    <div class="text-xs text-gray-400 font-semibold">3D Works</div>
+                </div>
+                <div class="glass-3d rounded-2xl p-6 text-center card-3d w-48">
+                    <i class="fa-solid fa-star text-accent text-3xl mb-2"></i>
+                    <div class="text-xs text-gray-400 font-semibold">Star Studio</div>
+                </div>
+                <div class="glass-3d rounded-2xl p-6 text-center card-3d w-48">
                     <i class="fa-solid fa-fire text-accent text-3xl mb-2"></i>
                     <div class="text-xs text-gray-400 font-semibold">Fire Brands</div>
                 </div>
@@ -1146,7 +1267,7 @@
                         <li class="flex items-center gap-2 text-sm text-gray-400"><i class="fa-solid fa-check text-green-400 text-xs"></i> Standard Files</li>
                         <li class="flex items-center gap-2 text-sm text-gray-400"><i class="fa-solid fa-check text-green-400 text-xs"></i> 3-Day Delivery</li>
                     </ul>
-                    <a href="https://wa.me/923128609955?text=I%20want%20Starter%20plan" target="_blank" class="block text-center glass-3d border border-white/10 text-white font-bold py-3 rounded-xl hover:border-accent transition">Get Quote</a>
+                    <a href="https://wa.me/923128609955?text=I%20want%20Starter%20plan" target="_blank" class="magnetic-btn block text-center glass-3d border border-white/10 text-white font-bold py-3 rounded-xl hover:border-accent transition">Get Quote</a>
                 </div>
 
                 <div class="glass-3d card-3d rounded-2xl p-8 pt-14 fade-up d-1 relative" style="border: 2px solid rgba(245, 158, 11, 0.5); overflow: visible;">
@@ -1161,7 +1282,7 @@
                         <li class="flex items-center gap-2 text-sm text-gray-300"><i class="fa-solid fa-check text-green-400 text-xs"></i> Priority Delivery</li>
                         <li class="flex items-center gap-2 text-sm text-gray-300"><i class="fa-solid fa-check text-green-400 text-xs"></i> 3D Preview</li>
                     </ul>
-                    <a href="https://wa.me/923128609955?text=I%20want%20Professional%20plan" target="_blank" class="btn-3d block text-center bg-accent text-ink font-bold py-3 rounded-xl">Get Quote</a>
+                    <a href="https://wa.me/923128609955?text=I%20want%20Professional%20plan" target="_blank" class="magnetic-btn btn-3d block text-center bg-accent text-ink font-bold py-3 rounded-xl">Get Quote</a>
                 </div>
 
                 <div class="glass-3d card-3d rounded-2xl p-8 fade-up d-2">
@@ -1174,7 +1295,7 @@
                         <li class="flex items-center gap-2 text-sm text-gray-400"><i class="fa-solid fa-check text-green-400 text-xs"></i> Bulk Projects</li>
                         <li class="flex items-center gap-2 text-sm text-gray-400"><i class="fa-solid fa-check text-green-400 text-xs"></i> Custom Software</li>
                     </ul>
-                    <a href="https://wa.me/923128609955?text=I%20want%20Enterprise%20plan" target="_blank" class="block text-center glass-3d border border-white/10 text-white font-bold py-3 rounded-xl hover:border-accent transition">Contact Sales</a>
+                    <a href="https://wa.me/923128609955?text=I%20want%20Enterprise%20plan" target="_blank" class="magnetic-btn block text-center glass-3d border border-white/10 text-white font-bold py-3 rounded-xl hover:border-accent transition">Contact Sales</a>
                 </div>
             </div>
         </div>
@@ -1513,17 +1634,23 @@
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
                 <div class="glass-3d card-3d rounded-2xl p-4 sm:p-8 text-center fade-up overflow-hidden">
                     <i class="fa-solid fa-briefcase text-accent text-2xl sm:text-4xl mb-3 sm:mb-4"></i>
-                    <div class="text-xl sm:text-4xl font-black text-white mb-2 leading-tight">1000+</div>
+                    <div class="text-xl sm:text-4xl font-black text-white mb-2 leading-tight">
+                        <span class="count-up" data-target="1000">0</span>+
+                    </div>
                     <div class="text-[9px] sm:text-xs text-gray-500 uppercase tracking-wider leading-tight">Projects<br class="sm:hidden"> Completed</div>
                 </div>
                 <div class="glass-3d card-3d rounded-2xl p-4 sm:p-8 text-center fade-up d-1 overflow-hidden">
                     <i class="fa-solid fa-users text-accent text-2xl sm:text-4xl mb-3 sm:mb-4"></i>
-                    <div class="text-xl sm:text-4xl font-black text-white mb-2 leading-tight">5000+</div>
+                    <div class="text-xl sm:text-4xl font-black text-white mb-2 leading-tight">
+                        <span class="count-up" data-target="5000">0</span>+
+                    </div>
                     <div class="text-[9px] sm:text-xs text-gray-500 uppercase tracking-wider leading-tight">Happy<br class="sm:hidden"> Clients</div>
                 </div>
                 <div class="glass-3d card-3d rounded-2xl p-4 sm:p-8 text-center fade-up d-2 overflow-hidden">
                     <i class="fa-solid fa-cube text-accent text-2xl sm:text-4xl mb-3 sm:mb-4"></i>
-                    <div class="text-xl sm:text-4xl font-black text-white mb-2 leading-tight">20+</div>
+                    <div class="text-xl sm:text-4xl font-black text-white mb-2 leading-tight">
+                        <span class="count-up" data-target="20">0</span>+
+                    </div>
                     <div class="text-[9px] sm:text-xs text-gray-500 uppercase tracking-wider leading-tight">Software<br class="sm:hidden"> Titles</div>
                 </div>
                 <div class="glass-3d card-3d rounded-2xl p-4 sm:p-8 text-center fade-up d-3 overflow-hidden">
@@ -1563,10 +1690,10 @@
                             </li>
                         </ul>
                         <div class="flex flex-col sm:flex-row gap-3">
-                            <a href="https://wa.me/923128609955" target="_blank" class="btn-3d bg-accent text-ink font-bold px-6 py-3 rounded-xl inline-flex items-center justify-center gap-2">
+                            <a href="https://wa.me/923128609955" target="_blank" class="magnetic-btn btn-3d bg-accent text-ink font-bold px-6 py-3 rounded-xl inline-flex items-center justify-center gap-2">
                                 <i class="fa-brands fa-whatsapp"></i> WhatsApp Now
                             </a>
-                            <a href="tel:03128609955" class="glass-3d card-3d text-white font-bold px-6 py-3 rounded-xl inline-flex items-center justify-center gap-2">
+                            <a href="tel:03128609955" class="magnetic-btn glass-3d card-3d text-white font-bold px-6 py-3 rounded-xl inline-flex items-center justify-center gap-2">
                                 <i class="fa-solid fa-phone"></i> Call Us
                             </a>
                         </div>
@@ -1594,7 +1721,7 @@
                 <p class="text-gray-400 mb-6 max-w-md mx-auto text-sm">Get the latest updates, offers, and design tips delivered to your inbox.</p>
                 <form action="https://formspree.io/f/mkjgbgbr" method="POST" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
                     <input type="email" name="email" required placeholder="your@email.com" class="flex-1 bg-ink border border-gray-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-accent transition">
-                    <button type="submit" class="btn-3d bg-accent text-ink font-bold px-6 py-3 rounded-xl text-sm whitespace-nowrap">
+                    <button type="submit" class="magnetic-btn btn-3d bg-accent text-ink font-bold px-6 py-3 rounded-xl text-sm whitespace-nowrap">
                         Subscribe <i class="fa-solid fa-arrow-right ml-1 text-xs"></i>
                     </button>
                 </form>
@@ -1662,14 +1789,14 @@
             <div class="glass-3d card-3d rounded-3xl p-10 sm:p-14 text-center fade-up" style="border: 1px solid rgba(245, 158, 11, 0.3);">
                 <div class="icon-box mx-auto bg-accent/10 text-accent mb-5"><i class="fa-solid fa-rocket"></i></div>
                 <h2 class="display text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-4 leading-tight">
-                    Ready to start your <span class="gradient-text">next project?</span>
+                    Ready to start your <span class="gradient-text shimmer-text">next project?</span>
                 </h2>
                 <p class="text-gray-400 text-base mb-8 max-w-xl mx-auto">Let's create something exceptional together. Fast, reliable, and always on time.</p>
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                    <a href="https://wa.me/923128609955" target="_blank" class="btn-3d bg-accent text-ink font-bold px-8 py-4 rounded-xl">
+                    <a href="https://wa.me/923128609955" target="_blank" class="magnetic-btn btn-3d bg-accent text-ink font-bold px-8 py-4 rounded-xl">
                         <i class="fa-brands fa-whatsapp mr-2"></i>Start on WhatsApp
                     </a>
-                    <a href="tel:03128609955" class="glass-3d card-3d text-white font-bold px-8 py-4 rounded-xl">
+                    <a href="tel:03128609955" class="magnetic-btn glass-3d card-3d text-white font-bold px-8 py-4 rounded-xl">
                         <i class="fa-solid fa-phone mr-2"></i>Call Now
                     </a>
                 </div>
@@ -1687,21 +1814,21 @@
             </div>
             <div class="grid lg:grid-cols-2 gap-12 items-start max-w-5xl mx-auto">
                 <div class="space-y-4 fade-left">
-                    <a href="https://wa.me/923128609955" target="_blank" class="glass-3d card-3d rounded-2xl p-5 flex items-center space-x-4 border-green-500/30">
+                    <a href="https://wa.me/923128609955" target="_blank" class="magnetic-btn glass-3d card-3d rounded-2xl p-5 flex items-center space-x-4 border-green-500/30">
                         <div class="icon-box bg-green-500/10 text-green-400"><i class="fa-brands fa-whatsapp"></i></div>
                         <div>
                             <p class="text-xs text-gray-500">WhatsApp (Fastest)</p>
                             <p class="text-white font-bold">Chat Now →</p>
                         </div>
                     </a>
-                    <a href="tel:03128609955" class="glass-3d card-3d rounded-2xl p-5 flex items-center space-x-4">
+                    <a href="tel:03128609955" class="magnetic-btn glass-3d card-3d rounded-2xl p-5 flex items-center space-x-4">
                         <div class="icon-box bg-accent/10 text-accent"><i class="fa-solid fa-phone"></i></div>
                         <div>
                             <p class="text-xs text-gray-500">Call</p>
                             <p class="text-white font-bold">0312-8609955</p>
                         </div>
                     </a>
-                    <a href="mailto:myaseensaddiquimys@gmail.com" class="glass-3d card-3d rounded-2xl p-5 flex items-center space-x-4">
+                    <a href="mailto:myaseensaddiquimys@gmail.com" class="magnetic-btn glass-3d card-3d rounded-2xl p-5 flex items-center space-x-4">
                         <div class="icon-box bg-accent/10 text-accent"><i class="fa-solid fa-envelope"></i></div>
                         <div>
                             <p class="text-xs text-gray-500">Email</p>
@@ -1723,7 +1850,7 @@
                         <label class="block text-xs font-semibold text-gray-400 uppercase mb-2">Message</label>
                         <textarea name="message" rows="4" required class="w-full bg-ink border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent transition" placeholder="Describe your requirement..."></textarea>
                     </div>
-                    <button type="submit" class="btn-3d w-full bg-accent text-ink font-extrabold py-3.5 rounded-xl">
+                    <button type="submit" class="magnetic-btn btn-3d w-full bg-accent text-ink font-extrabold py-3.5 rounded-xl">
                         <i class="fa-solid fa-paper-plane mr-2"></i>Send Message
                     </button>
                 </form>
@@ -1756,6 +1883,7 @@
 
     <!-- ============ SCRIPTS ============ -->
     <script>
+        // 1. Scroll Reveal Animations
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) entry.target.classList.add('visible');
@@ -1763,6 +1891,7 @@
         }, { threshold: 0.1 });
         document.querySelectorAll('.fade-up, .fade-left, .fade-right').forEach(el => observer.observe(el));
 
+        // 2. 3D Tilt on Cards
         document.querySelectorAll('.card-3d').forEach(card => {
             card.addEventListener('mousemove', (e) => {
                 const rect = card.getBoundingClientRect();
@@ -1779,29 +1908,103 @@
             });
         });
 
-        window.addEventListener('scroll', () => {
-            const diamond = document.querySelector('.diamond-wrapper');
-            if (diamond) diamond.style.transform = `translateY(${window.pageYOffset * 0.15}px)`;
+        // 3. Magnetic Buttons (GSAP)
+        document.querySelectorAll('.magnetic-btn').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                gsap.to(btn, {
+                    x: x * 0.3, 
+                    y: y * 0.3,
+                    duration: 0.3,
+                    ease: "power2.out"
+                });
+            });
+            btn.addEventListener('mouseleave', () => {
+                gsap.to(btn, {
+                    x: 0,
+                    y: 0,
+                    duration: 0.5,
+                    ease: "elastic.out(1, 0.3)"
+                });
+            });
         });
-    </script>
 
-    <!-- ============ CLEANUP: Remove any GoatCounter leftovers ============ -->
-    <script>
-        // Agar purani GoatCounter script ya elements kisi wajah se mojood hain to unhe force remove kar do
-        setInterval(function() {
-            // Remove any GoatCounter scripts
-            document.querySelectorAll('script[data-goatcounter]').forEach(function(el) {
-                // Do nothing - don't remove (harmless if not present)
+        // 4. Custom Cursor
+        const cursorDot = document.getElementById('cursor-dot');
+        const cursorOutline = document.getElementById('cursor-outline');
+
+        if (window.matchMedia("(min-width: 1024px)").matches) {
+            window.addEventListener('mousemove', (e) => {
+                const posX = e.clientX;
+                const posY = e.clientY;
+                
+                // Dot follows instantly
+                cursorDot.style.left = `${posX}px`;
+                cursorDot.style.top = `${posY}px`;
+
+                // Outline follows with a delay
+                gsap.to(cursorOutline, {
+                    left: posX,
+                    top: posY,
+                    duration: 0.15,
+                    ease: "power2.out"
+                });
             });
+
+            // Hover effect on clickable elements
+            const hoverElements = document.querySelectorAll('a, button, .card-3d, input, textarea');
+            hoverElements.forEach(el => {
+                el.addEventListener('mouseenter', () => cursorOutline.classList.add('hovering'));
+                el.addEventListener('mouseleave', () => cursorOutline.classList.remove('hovering'));
+            });
+        }
+
+        // 5. Parallax Scroll Effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('[data-speed]');
             
-            // Hide any GoatCounter injected iframes/divs
-            document.querySelectorAll('iframe[src*="goatcounter"], iframe[src*="gc.zgo.at"], div[id*="gcvc"], div[class*="goatcounter"]').forEach(function(el) {
-                el.style.display = 'none';
-                el.style.visibility = 'hidden';
-                el.style.width = '0';
-                el.style.height = '0';
+            parallaxElements.forEach(el => {
+                const speed = parseFloat(el.getAttribute('data-speed'));
+                el.style.transform = `translateY(${scrolled * speed}px)`;
             });
-        }, 1000);
+        });
+
+        // 6. Count-Up Stats Animation
+        const countUpElements = document.querySelectorAll('.count-up');
+        const countUpObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = +el.getAttribute('data-target');
+                    const duration = 2000; // 2 seconds
+                    const startTime = performance.now();
+
+                    const updateCount = (currentTime) => {
+                        const elapsedTime = currentTime - startTime;
+                        const progress = Math.min(elapsedTime / duration, 1);
+                        
+                        // Ease out effect
+                        const easeOutProgress = 1 - Math.pow(1 - progress, 3);
+                        const currentCount = Math.floor(easeOutProgress * target);
+                        
+                        el.innerText = currentCount;
+
+                        if (progress < 1) {
+                            requestAnimationFrame(updateCount);
+                        } else {
+                            el.innerText = target;
+                        }
+                    };
+
+                    requestAnimationFrame(updateCount);
+                    countUpObserver.unobserve(el); // Run only once
+                }
+            });
+        }, { threshold: 0.5 });
+        countUpElements.forEach(el => countUpObserver.observe(el));
     </script>
 
 </body>
