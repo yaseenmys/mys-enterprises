@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>MYS Enterprises — Premium Design Studio</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff6b4a">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #fafafa;
+    --card: #ffffff;
+    --border: #f0f0f2;
+    --text: #1a1a2e;
+    --text-soft: #8a8a9a;
+    --accent: #ff6b4a;
+    --accent-2: #ff5a36;
+    --accent-glow: rgba(255,107,74,0.4);
+    --gold: #f5b942;
+    --green: #25d366;
+    --shadow: 0 8px 24px rgba(0,0,0,0.08);
+  }
+  body.dark {
+    --bg: #0f0f1a;
+    --bg-soft: #16162a;
+    --card: #1a1a30;
+    --border: #2a2a45;
+    --text: #ffffff;
+    --text-soft: #9a9ab0;
+    --shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: linear-gradient(135deg, #e8e8ec 0%, #d8d8e0 100%);
+    display: flex; justify-content: center; align-items: center;
+    min-height: 100vh; padding: 12px;
+    color: var(--text);
+    transition: background 0.5s;
+  }
+  .phone {
+    width: 100%; max-width: 390px; height: 844px; max-height: 96vh;
+    background: var(--bg);
+    border-radius: 42px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.25), 0 0 0 8px #1a1a2e, 0 0 0 10px #2a2a45;
+    overflow: hidden; position: relative;
+    display: flex; flex-direction: column;
+    animation: phoneIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: background 0.4s;
+  }
+  @keyframes phoneIn {
+    from { opacity: 0; transform: scale(0.85) rotateX(15deg); }
+    to { opacity: 1; transform: scale(1) rotateX(0); }
+  }
+  .progress-bar {
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: transparent; z-index: 900;
+  }
+  .progress-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    transition: width 0.4s ease;
+    box-shadow: 0 0 8px var(--accent-glow);
+  }
+  .aurora { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .aurora-blob {
+    position: absolute; border-radius: 50%;
+    filter: blur(60px); opacity: 0.35;
+    animation: blobFloat 12s infinite ease-in-out;
+  }
+  .aurora-blob.b1 { width: 200px; height: 200px; background: #ff6b4a; top: -50px; left: -50px; }
+  .aurora-blob.b2 { width: 180px; height: 180px; background: #ffb84a; bottom: -40px; right: -40px; animation-delay: 3s; }
+  .aurora-blob.b3 { width: 150px; height: 150px; background: #4ecdc4; top: 40%; right: -60px; animation-delay: 6s; opacity: 0.2; }
+  @keyframes blobFloat {
+    0%, 100% { transform: translate(0,0) scale(1); }
+    33% { transform: translate(30px,-20px) scale(1.15); }
+    66% { transform: translate(-20px,30px) scale(0.9); }
+  }
+  .splash {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #ff6b4a 0%, #ff8e53 50%, #ffb84a 100%);
+    z-index: 999;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    animation: splashOut 0.8s ease 2.2s forwards;
+    border-radius: 42px;
+  }
+  @keyframes splashOut { to { opacity: 0; transform: scale(1.1); visibility: hidden; } }
+  .splash-logo {
+    font-size: 46px; font-weight: 900; color: #fff; letter-spacing: -2px;
+    animation: logoBounce 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    text-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+  @keyframes logoBounce {
+    0% { opacity: 0; transform: scale(0.3) rotate(-10deg); }
+    60% { transform: scale(1.1) rotate(3deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0); }
+  }
+  .splash-sub { font-size: 13px; color: rgba(255,255,255,0.9); font-weight: 600; letter-spacing: 4px; margin-top: 6px; animation: fadeUp 0.6s ease 0.4s both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .splash-loader { width: 60px; height: 3px; background: rgba(255,255,255,0.3); border-radius: 2px; margin-top: 40px; overflow: hidden; }
+  .splash-loader::after { content: ''; display: block; height: 100%; width: 40%; background: #fff; border-radius: 2px; animation: loaderMove 1.2s infinite ease-in-out; }
+  @keyframes loaderMove { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+  .status-bar {
+    height: 44px; padding: 0 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; font-weight: 600;
+    flex-shrink: 0; background: transparent; z-index: 10; position: relative;
+  }
+  .status-bar .icons { display: flex; gap: 5px; align-items: center; }
+  .status-bar .icons span { width: 16px; height: 10px; background: var(--text); border-radius: 2px; display: inline-block; animation: barPulse 2s infinite ease-in-out; }
+  .status-bar .icons span:nth-child(2) { animation-delay: 0.2s; }
+  .status-bar .icons span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes barPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .content { flex: 1; overflow: hidden; position: relative; z-index: 1; }
+  .screen {
+    position: absolute; inset: 0;
+    overflow-y: auto; overflow-x: hidden;
+    padding: 0 20px 110px;
+    display: none;
+  }
+  .screen.active { display: block; animation: screenSlide 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes screenSlide { from { opacity: 0; transform: translateX(28px); filter: blur(4px); } to { opacity: 1; transform: translateX(0); filter: blur(0); } }
+  .screen::-webkit-scrollbar { display: none; }
+  .screen.active > * { animation: childFade 0.5s ease both; }
+  .screen.active > *:nth-child(1) { animation-delay: 0.02s; }
+  .screen.active > *:nth-child(2) { animation-delay: 0.05s; }
+  .screen.active > *:nth-child(3) { animation-delay: 0.08s; }
+  .screen.active > *:nth-child(4) { animation-delay: 0.11s; }
+  .screen.active > *:nth-child(5) { animation-delay: 0.14s; }
+  .screen.active > *:nth-child(6) { animation-delay: 0.17s; }
+  .screen.active > *:nth-child(7) { animation-delay: 0.20s; }
+  .screen.active > *:nth-child(8) { animation-delay: 0.23s; }
+  .screen.active > *:nth-child(9) { animation-delay: 0.26s; }
+  .screen.active > *:nth-child(10) { animation-delay: 0.29s; }
+  .screen.active > *:nth-child(11) { animation-delay: 0.32s; }
+  .screen.active > *:nth-child(12) { animation-delay: 0.35s; }
+  @keyframes childFade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  .header-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0 12px; }
+  .back-btn {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--bg-soft); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; cursor: pointer; color: var(--text);
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .back-btn:hover { background: var(--border); transform: scale(1.08); }
+  .back-btn:active { transform: scale(0.9); }
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--bg-soft); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; cursor: pointer; color: var(--text);
+    transition: all 0.25s;
+  }
+  .icon-btn:hover { border-color: var(--accent); transform: rotate(15deg) scale(1.1); }
+  .icon-btn:active { transform: scale(0.9); }
+  .glass-btn {
+    background: rgba(255,255,255,0.7); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.4); border-radius: 20px;
+    padding: 8px 14px; font-size: 13px; font-weight: 600;
+    color: var(--text); cursor: pointer;
+    display: flex; align-items: center; gap: 5px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    transition: all 0.25s; font-family: inherit;
+  }
+  body.dark .glass-btn { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.1); }
+  .glass-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255,107,74,0.2); }
+  .glass-btn:active { transform: scale(0.95); }
+  .title { font-size: 28px; font-weight: 900; letter-spacing: -1px; margin-bottom: 4px; color: var(--text); line-height: 1.1; }
+  .title .grad { background: linear-gradient(135deg, #ff6b4a, #ffb84a); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .subtitle { font-size: 14px; color: var(--text-soft); margin-bottom: 16px; }
+  .hero-card {
+    width: 100%; height: 175px; border-radius: 22px; overflow: hidden;
+    margin-bottom: 16px; position: relative;
+    box-shadow: 0 12px 32px rgba(255,107,74,0.15);
+    animation: heroGlow 3s infinite ease-in-out;
+  }
+  @keyframes heroGlow {
+    0%, 100% { box-shadow: 0 12px 32px rgba(255,107,74,0.15); }
+    50% { box-shadow: 0 12px 40px rgba(255,107,74,0.35); }
+  }
+  .hero-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; }
+  .hero-card:hover img { transform: scale(1.08); }
+  .hero-badge {
+    position: absolute; bottom: 12px; left: 12px;
+    background: rgba(0,0,0,0.6); color: #fff;
+    font-size: 11px; font-weight: 600;
+    padding: 6px 12px; border-radius: 20px;
+    backdrop-filter: blur(6px);
+    animation: badgeFloat 3s infinite ease-in-out;
+  }
+  @keyframes badgeFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  .marquee {
+    background: var(--bg-soft); border: 1px solid var(--border);
+    border-radius: 12px; padding: 10px 0;
+    overflow: hidden; margin-bottom: 14px; position: relative;
+  }
+  .marquee::before, .marquee::after { content: ''; position: absolute; top: 0; bottom: 0; width: 30px; z-index: 2; }
+  .marquee::before { left: 0; background: linear-gradient(90deg, var(--bg-soft), transparent); }
+  .marquee::after { right: 0; background: linear-gradient(270deg, var(--bg-soft), transparent); }
+  .marquee-track { display: flex; gap: 24px; animation: marqueeScroll 22s linear infinite; white-space: nowrap; }
+  @keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee-item { font-size: 12px; font-weight: 700; color: var(--text-soft); display: flex; align-items: center; gap: 6px; }
+  .marquee-item::before { content: '●'; color: var(--accent); font-size: 8px; }
+  .option-row {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--bg-soft); border: 1.5px solid var(--border);
+    border-radius: 16px; padding: 14px 16px; margin-bottom: 10px;
+    cursor: pointer; transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative; overflow: hidden;
+  }
+  .option-row::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,107,74,0.06), transparent);
+    transform: translateX(-100%); transition: transform 0.6s;
+  }
+  .option-row:hover::before { transform: translateX(100%); }
+  .option-row:hover {
+    border-color: var(--accent); background: var(--card);
+    transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255,107,74,0.12);
+  }
+  .option-row:active { transform: scale(0.98); }
+  .option-left { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: var(--text); }
+  .option-left .icon { font-size: 18px; }
+  .option-right { font-size: 13px; color: var(--text-soft); display: flex; align-items: center; gap: 6px; }
+  .arrow { color: var(--text-soft); font-size: 18px; transition: transform 0.25s; }
+  .option-row:hover .arrow { transform: translateX(4px); color: var(--accent); }
+  .pills-row {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--bg-soft); border: 1.5px solid var(--border);
+    border-radius: 16px; padding: 12px 14px; margin-bottom: 10px;
+    overflow-x: auto;
+  }
+  .pills-row::-webkit-scrollbar { display: none; }
+  .pills-label { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--text); margin-right: 4px; flex-shrink: 0; }
+  .pill {
+    padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 600;
+    cursor: pointer; border: none; background: var(--border); color: var(--text-soft);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    flex-shrink: 0; font-family: inherit; position: relative; overflow: hidden;
+  }
+  .pill::after {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle, rgba(255,255,255,0.4), transparent);
+    transform: scale(0); transition: transform 0.4s;
+  }
+  .pill:hover { transform: translateY(-2px); }
+  .pill:active::after { transform: scale(2); }
+  .pill.active {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff; box-shadow: 0 4px 14px var(--accent-glow); transform: scale(1.06);
+  }
+  .pill.add-btn {
+    background: var(--card); border: 1.5px solid var(--border); color: var(--text);
+    width: 32px; padding: 0; height: 32px;
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+  .slider-row {
+    background: var(--bg-soft); border: 1.5px solid var(--border);
+    border-radius: 16px; padding: 14px 16px; margin-bottom: 10px;
+  }
+  .slider-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .slider-val { font-size: 13px; font-weight: 700; color: var(--accent); transition: all 0.2s; }
+  input[type="range"] { width: 100%; height: 4px; -webkit-appearance: none; background: var(--border); border-radius: 2px; outline: none; }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    cursor: pointer; border: 3px solid var(--bg);
+    box-shadow: 0 3px 10px var(--accent-glow); transition: transform 0.2s;
+  }
+  input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+  .primary-btn {
+    width: 100%; padding: 16px; border-radius: 18px; border: none;
+    background: linear-gradient(135deg, #ff7a5c, #ff5a36 60%, #ff8e53);
+    background-size: 200% 200%;
+    color: #fff; font-size: 15px; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+    box-shadow: 0 10px 28px rgba(255,107,74,0.45), inset 0 1px 0 rgba(255,255,255,0.3);
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-top: 8px; position: relative; overflow: hidden;
+    animation: gradientShift 4s ease infinite;
+  }
+  @keyframes gradientShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+  .primary-btn::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transform: translateX(-100%); animation: shimmer 2.4s infinite;
+  }
+  @keyframes shimmer { 0% { transform: translateX(-100%); } 60%, 100% { transform: translateX(100%); } }
+  .primary-btn:hover { transform: translateY(-3px) scale(1.01); box-shadow: 0 16px 36px rgba(255,107,74,0.6); }
+  .primary-btn:active { transform: scale(0.96); }
+  .banner { width: 100%; height: 195px; border-radius: 22px; overflow: hidden; margin-bottom: -24px; position: relative; box-shadow: 0 12px 32px rgba(0,0,0,0.15); }
+  .banner img { width: 100%; height: 100%; object-fit: cover; }
+  .banner-actions { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; }
+  .banner-circle {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: rgba(255,255,255,0.92); border: none;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    backdrop-filter: blur(8px);
+  }
+  .banner-circle:hover { transform: scale(1.15) rotate(8deg); background: #fff; }
+  .banner-circle:active { transform: scale(0.92); }
+  .sheet {
+    background: var(--card); border-radius: 26px 26px 0 0;
+    padding: 24px 0 0; position: relative; z-index: 2;
+    animation: sheetRise 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 -8px 32px rgba(0,0,0,0.08);
+  }
+  @keyframes sheetRise { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .sheet-title { font-size: 23px; font-weight: 900; color: var(--text); margin-bottom: 4px; letter-spacing: -0.5px; }
+  .sheet-sub { font-size: 13px; color: var(--text-soft); margin-bottom: 14px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+  .stat-card {
+    background: var(--bg-soft); border-radius: 14px; padding: 11px 6px;
+    text-align: center; border: 1px solid var(--border);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); cursor: pointer;
+  }
+  .stat-card:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 8px 20px rgba(255,107,74,0.15); border-color: var(--accent); }
+  .stat-card .ico { font-size: 18px; margin-bottom: 3px; display: block; }
+  .stat-card .val { font-size: 12px; font-weight: 700; color: var(--text); }
+  .stat-card .lbl { font-size: 10px; color: var(--text-soft); margin-top: 2px; }
+  .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; margin-top: 6px; }
+  .section-title { font-size: 16px; font-weight: 800; color: var(--text); }
+  .section-link { font-size: 12px; font-weight: 600; color: var(--accent); text-decoration: none; cursor: pointer; transition: transform 0.2s; display: inline-block; }
+  .section-link:hover { transform: translateX(3px); }
+  .timeline { position: relative; padding-left: 54px; }
+  .timeline::before {
+    content: ''; position: absolute;
+    left: 26px; top: 8px; bottom: 8px; width: 2px;
+    background: linear-gradient(180deg, #ffd5c8, var(--accent), #ffd5c8);
+    background-size: 100% 200%; animation: lineFlow 3s infinite ease-in-out;
+  }
+  @keyframes lineFlow { 0%, 100% { background-position: 0 0; } 50% { background-position: 0 100%; } }
+  .timeline-item {
+    position: relative; display: flex; align-items: center; gap: 10px;
+    margin-bottom: 12px; background: var(--card); padding: 8px;
+    border-radius: 16px; border: 1px solid var(--border);
+    cursor: pointer; transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .timeline-item:hover { border-color: var(--accent); transform: translateX(6px); box-shadow: 0 6px 18px rgba(255,107,74,0.12); }
+  .timeline-badge {
+    position: absolute; left: -54px; top: 50%; transform: translateY(-50%);
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff; font-size: 11px; font-weight: 700;
+    padding: 5px 10px; border-radius: 10px; white-space: nowrap;
+    box-shadow: 0 4px 12px var(--accent-glow);
+    animation: badgeGlow 2s infinite ease-in-out;
+  }
+  @keyframes badgeGlow {
+    0%, 100% { box-shadow: 0 4px 12px var(--accent-glow); }
+    50% { box-shadow: 0 4px 20px var(--accent-glow), 0 0 0 4px rgba(255,107,74,0); }
+  }
+  .timeline-badge.secondary { background: var(--card); color: var(--accent); border: 2px solid var(--accent); padding: 4px 8px; box-shadow: none; animation: none; }
+  .timeline-thumb { width: 50px; height: 50px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+  .timeline-info { flex: 1; min-width: 0; }
+  .timeline-name { font-size: 13px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .timeline-time { font-size: 11px; color: var(--text-soft); margin-top: 2px; }
+  .timeline-arrow { color: var(--text-soft); font-size: 16px; }
+  .top-nav { display: flex; justify-content: space-between; align-items: center; padding: 8px 0 14px; }
+  .top-nav-title { font-size: 16px; font-weight: 700; color: var(--text); }
+  .save-trip-btn {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff; border: none; padding: 8px 18px; border-radius: 20px;
+    font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+    box-shadow: 0 4px 14px var(--accent-glow);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .save-trip-btn:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 8px 20px rgba(255,107,74,0.5); }
+  .save-trip-btn:active { transform: scale(0.95); }
+  .plan-list { margin-bottom: 12px; }
+  .plan-item {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--bg-soft); border: 1.5px solid var(--border);
+    border-radius: 16px; padding: 10px 12px; margin-bottom: 10px;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .plan-item.active { border-color: var(--accent); background: rgba(255,107,74,0.06); transform: translateX(3px); }
+  .plan-item:hover { transform: translateX(5px); border-color: var(--accent); }
+  .plan-thumb { width: 50px; height: 50px; border-radius: 12px; object-fit: cover; flex-shrink: 0; }
+  .plan-info { flex: 1; }
+  .plan-name { font-size: 13px; font-weight: 700; color: var(--text); }
+  .plan-meta { font-size: 11px; color: var(--text-soft); margin-top: 2px; }
+  .drag-handle { color: var(--text-soft); font-size: 16px; }
+  .add-activity {
+    width: 100%; padding: 14px; border-radius: 16px;
+    border: 1.5px dashed var(--border); background: var(--bg-soft);
+    font-size: 14px; font-weight: 600; color: var(--text);
+    cursor: pointer; font-family: inherit; margin-bottom: 16px;
+    transition: all 0.25s;
+  }
+  .add-activity:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.01); }
+  .add-activity:active { transform: scale(0.98); }
+  .quick-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 18px; }
+  .quick-btn {
+    background: var(--bg-soft); border: 1.5px solid var(--border);
+    border-radius: 14px; padding: 11px 4px;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    cursor: pointer; font-family: inherit;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .quick-btn:hover { border-color: var(--accent); background: var(--card); transform: translateY(-4px); box-shadow: 0 8px 20px rgba(255,107,74,0.15); }
+  .quick-btn:active { transform: scale(0.93); }
+  .quick-btn .q-ico { font-size: 18px; }
+  .quick-btn .q-lbl { font-size: 10px; font-weight: 600; color: var(--text-soft); }
+  .summary-card {
+    background: var(--bg-soft); border: 1.5px solid var(--border);
+    border-radius: 16px; padding: 14px 16px; margin-bottom: 16px;
+    transition: all 0.25s;
+  }
+  .summary-head { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .summary-row { display: flex; justify-content: space-between; padding: 7px 0; font-size: 13px; color: var(--text-soft); border-bottom: 1px solid var(--border); }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-row .val { font-weight: 700; color: var(--text); font-size: 14px; }
+  .wa-price-note {
+    font-size: 11.5px; color: #1a8a3a; background: #e7ffdb;
+    padding: 10px 12px; border-radius: 10px; margin-top: 8px;
+    font-weight: 600; line-height: 1.55;
+    border-left: 3px solid var(--green);
+    animation: notePulse 2.5s infinite ease-in-out;
+  }
+  body.dark .wa-price-note { background: rgba(37,211,102,0.12); color: #5eeb8e; }
+  @keyframes notePulse {
+    0%, 100% { box-shadow: 0 0 0 rgba(37,211,102,0.25); }
+    50% { box-shadow: 0 0 0 4px rgba(37,211,102,0); }
+  }
+  .modal-overlay {
+    position: absolute; inset: 0; background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(4px); display: none; align-items: flex-end;
+    z-index: 100; border-radius: 42px; animation: overlayIn 0.25s ease;
+  }
+  .modal-overlay.show { display: flex; }
+  @keyframes overlayIn { from { opacity: 0; } to { opacity: 1; } }
+  .modal-sheet {
+    background: var(--card); width: 100%;
+    border-radius: 26px 26px 0 0; padding: 24px 20px 30px;
+    max-height: 82%; overflow-y: auto;
+    animation: sheetBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes sheetBounce { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  .modal-sheet::-webkit-scrollbar { display: none; }
+  .modal-sheet h3 { font-size: 17px; font-weight: 800; margin-bottom: 14px; color: var(--text); }
+  .modal-sheet input {
+    width: 100%; padding: 12px 14px;
+    border: 1.5px solid var(--border); border-radius: 12px;
+    font-size: 14px; margin-bottom: 10px; font-family: inherit;
+    outline: none; background: var(--bg-soft); color: var(--text);
+    transition: all 0.25s;
+  }
+  .modal-sheet input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255,107,74,0.12); }
+  .modal-actions { display: flex; gap: 10px; margin-top: 8px; }
+  .modal-actions button {
+    flex: 1; padding: 13px; border-radius: 14px; border: none;
+    font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .modal-actions button:active { transform: scale(0.95); }
+  .btn-cancel { background: var(--border); color: var(--text-soft); }
+  .btn-cancel:hover { background: var(--bg-soft); }
+  .btn-confirm { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+  .btn-confirm:hover { transform: translateY(-2px); box-shadow: 0 6px 18px var(--accent-glow); }
+  .service-opt {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 13px 14px; border: 1.5px solid var(--border);
+    border-radius: 14px; margin-bottom: 8px; cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    background: var(--bg-soft);
+  }
+  .service-opt:hover { border-color: var(--accent); background: var(--card); transform: translateX(5px); }
+  .service-opt.selected { border-color: var(--accent); background: rgba(255,107,74,0.08); }
+  .service-opt .s-name { font-size: 14px; font-weight: 600; color: var(--text); }
+  .service-opt .s-price { font-size: 12px; color: var(--accent); font-weight: 700; }
+  .wa-preview {
+    background: #e7ffdb; border-radius: 12px; padding: 12px;
+    font-size: 12px; color: #1a1a2e; white-space: pre-line;
+    margin-bottom: 12px; border-left: 3px solid var(--green);
+    line-height: 1.55;
+    animation: previewGlow 2s infinite ease-in-out;
+  }
+  body.dark .wa-preview { background: rgba(37,211,102,0.12); color: #5eeb8e; }
+  @keyframes previewGlow {
+    0%, 100% { box-shadow: 0 0 0 rgba(37,211,102,0.15); }
+    50% { box-shadow: 0 0 0 5px rgba(37,211,102,0); }
+  }
+  .editor-wrap { background: var(--bg-soft); border-radius: 18px; padding: 10px; margin-bottom: 12px; border: 1px solid var(--border); }
+  #liveCanvas { width: 100%; background: #fff; border-radius: 12px; border: 1px solid var(--border); touch-action: none; display: block; }
+  .editor-tools { display: flex; gap: 6px; overflow-x: auto; margin-top: 8px; }
+  .editor-tools::-webkit-scrollbar { display: none; }
+  .ed-btn {
+    padding: 7px 11px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text);
+    font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    font-family: inherit; transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .ed-btn:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 4px 12px rgba(255,107,74,0.15); }
+  .ed-btn:active { transform: scale(0.92); }
+  .ed-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .pay-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+  .pay-card {
+    border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 10px 6px; text-align: center; cursor: pointer;
+    font-size: 11px; font-weight: 600;
+    background: var(--bg-soft); color: var(--text);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .pay-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .pay-card.active { border-color: var(--accent); background: rgba(255,107,74,0.08); color: var(--accent); transform: scale(1.05); }
+  .bottom-nav {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 68px;
+    background: rgba(255,255,255,0.85); backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-around; align-items: center;
+    padding: 0 8px 8px; z-index: 50; border-radius: 0 0 42px 42px;
+  }
+  body.dark .bottom-nav { background: rgba(26,26,48,0.85); }
+  .nav-item {
+    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    background: none; border: none; cursor: pointer;
+    font-family: inherit; color: var(--text-soft);
+    font-size: 9px; font-weight: 600;
+    padding: 6px 0; border-radius: 12px;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+  }
+  .nav-item .n-ico { font-size: 19px; transition: transform 0.3s; }
+  .nav-item:hover .n-ico { transform: translateY(-3px) scale(1.1); }
+  .nav-item.active { color: var(--accent); }
+  .nav-item.active .n-ico { transform: scale(1.15); }
+  .nav-item.active::before {
+    content: ''; position: absolute; top: -1px;
+    width: 24px; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    border-radius: 2px; animation: navIndicator 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes navIndicator { from { width: 0; opacity: 0; } to { width: 24px; opacity: 1; } }
+  .nav-item .badge {
+    position: absolute; top: 4px; right: 14px;
+    width: 8px; height: 8px;
+    background: var(--accent); border-radius: 50%;
+    animation: badgePulse 1.5s infinite;
+  }
+  @keyframes badgePulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.3); opacity: 0.6; }
+  }
+  .fab {
+    position: absolute; bottom: 84px; right: 18px;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    color: #fff; border: none; font-size: 26px;
+    cursor: pointer; box-shadow: 0 10px 28px rgba(37,211,102,0.5);
+    z-index: 60; display: flex; align-items: center; justify-content: center;
+    animation: fabPulse 2s infinite;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes fabPulse {
+    0%, 100% { box-shadow: 0 10px 28px rgba(37,211,102,0.5), 0 0 0 0 rgba(37,211,102,0.6); }
+    50% { box-shadow: 0 10px 28px rgba(37,211,102,0.5), 0 0 0 12px rgba(37,211,102,0); }
+  }
+  .fab:hover { transform: scale(1.12) rotate(8deg); }
+  .fab:active { transform: scale(0.92); }
+  .toast {
+    position: absolute; bottom: 90px; left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: linear-gradient(135deg, #1a1a2e, #2a2a45);
+    color: #fff; padding: 12px 20px; border-radius: 14px;
+    font-size: 12.5px; font-weight: 600; opacity: 0;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 200; white-space: nowrap;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.3);
+    display: flex; align-items: center; gap: 8px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .confetti {
+    position: fixed; width: 10px; height: 10px;
+    z-index: 9999; pointer-events: none;
+    animation: confettiFall 2.5s linear forwards;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+  .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .gallery-card {
+    background: var(--card); border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--border);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+  }
+  .gallery-card:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 12px 28px rgba(255,107,74,0.18); border-color: var(--accent); }
+  .gallery-card img { width: 100%; height: 110px; object-fit: cover; }
+  .gallery-info { padding: 10px; }
+  .gallery-name { font-size: 12px; font-weight: 700; color: var(--text); }
+  .gallery-tag { font-size: 10px; color: var(--accent); font-weight: 600; margin-top: 2px; }
+  .review-card {
+    background: var(--bg-soft); border: 1px solid var(--border);
+    border-radius: 16px; padding: 14px; margin-bottom: 10px;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .review-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 8px 20px rgba(255,107,74,0.12); }
+  .review-stars { color: #ffb84a; font-size: 13px; margin-bottom: 6px; }
+  .review-text { font-size: 12.5px; color: var(--text); line-height: 1.5; margin-bottom: 8px; }
+  .review-author { font-size: 11px; color: var(--text-soft); font-weight: 600; }
+  .price-card {
+    background: var(--card); border: 1.5px solid var(--border);
+    border-radius: 18px; padding: 16px; margin-bottom: 12px;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .price-card.featured { border-color: var(--accent); box-shadow: 0 8px 24px rgba(255,107,74,0.2); transform: scale(1.02); }
+  .price-card:hover { transform: translateY(-4px) scale(1.02); }
+  .price-card.featured:hover { transform: translateY(-4px) scale(1.04); }
+  .price-badge {
+    position: absolute; top: -10px; right: 14px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff; font-size: 9px; font-weight: 700;
+    padding: 4px 10px; border-radius: 10px;
+    box-shadow: 0 4px 12px var(--accent-glow);
+  }
+  .price-name { font-size: 15px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+  .price-amount { font-size: 22px; font-weight: 900; color: var(--accent); margin-bottom: 8px; }
+  .price-amount small { font-size: 11px; color: var(--text-soft); font-weight: 500; }
+  .price-feat { font-size: 12px; color: var(--text-soft); line-height: 1.8; }
+  .price-feat::before { content: '✓ '; color: var(--green); font-weight: 700; }
+  .faq-item {
+    background: var(--bg-soft); border: 1px solid var(--border);
+    border-radius: 14px; margin-bottom: 8px; overflow: hidden;
+    transition: all 0.3s;
+  }
+  .faq-q {
+    padding: 13px 14px; font-size: 13px; font-weight: 600;
+    color: var(--text); cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    transition: all 0.25s;
+  }
+  .faq-q:hover { background: var(--card); }
+  .faq-q .faq-arrow { transition: transform 0.3s; }
+  .faq-item.open .faq-arrow { transform: rotate(180deg); color: var(--accent); }
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+    font-size: 12px; color: var(--text-soft);
+    padding: 0 14px; line-height: 1.6;
+  }
+  .faq-item.open .faq-a { max-height: 200px; padding: 0 14px 13px; }
+  .counter-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+  .counter-card {
+    background: var(--bg-soft); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px; text-align: center;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative; overflow: hidden;
+  }
+  .counter-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent, rgba(255,107,74,0.08));
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .counter-card:hover::before { opacity: 1; }
+  .counter-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 8px 20px rgba(255,107,74,0.15); }
+  .counter-num { font-size: 24px; font-weight: 900; color: var(--accent); position: relative; z-index: 1; }
+  .counter-lbl { font-size: 11px; color: var(--text-soft); margin-top: 2px; font-weight: 600; position: relative; z-index: 1; }
+  .tracker { position: relative; padding-left: 44px; }
+  .tracker::before { content: ''; position: absolute; left: 18px; top: 10px; bottom: 10px; width: 2px; background: var(--border); }
+  .track-step { position: relative; margin-bottom: 18px; }
+  .track-dot {
+    position: absolute; left: -34px; top: 2px;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--border); display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; color: var(--text-soft);
+    transition: all 0.3s;
+  }
+  .track-step.done .track-dot {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
+    box-shadow: 0 0 0 4px rgba(255,107,74,0.15);
+    animation: trackPulse 2s infinite;
+  }
+  @keyframes trackPulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(255,107,74,0.15); }
+    50% { box-shadow: 0 0 0 8px rgba(255,107,74,0); }
+  }
+  .track-title { font-size: 13px; font-weight: 700; color: var(--text); }
+  .track-time { font-size: 11px; color: var(--text-soft); margin-top: 2px; }
+  .speed-dial {
+    position: absolute; bottom: 150px; right: 18px;
+    display: flex; flex-direction: column; gap: 10px;
+    z-index: 61; pointer-events: none;
+  }
+  .speed-dial.open { pointer-events: auto; }
+  .dial-item {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: var(--card); border: 1.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    opacity: 0; transform: translateY(20px) scale(0.6);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .speed-dial.open .dial-item { opacity: 1; transform: translateY(0) scale(1); }
+  .speed-dial.open .dial-item:nth-child(1) { transition-delay: 0.05s; }
+  .speed-dial.open .dial-item:nth-child(2) { transition-delay: 0.1s; }
+  .speed-dial.open .dial-item:nth-child(3) { transition-delay: 0.15s; }
+  .dial-item:hover { transform: scale(1.15) rotate(8deg); border-color: var(--accent); }
+  .stat-big-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+  .stat-big {
+    background: linear-gradient(135deg, var(--bg-soft), var(--card));
+    border: 1px solid var(--border); border-radius: 16px;
+    padding: 16px; text-align: center; position: relative; overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .stat-big::before {
+    content: ''; position: absolute; top: -50%; right: -50%;
+    width: 100px; height: 100px;
+    background: radial-gradient(circle, var(--accent), transparent 70%);
+    opacity: 0.15; transition: all 0.5s;
+  }
+  .stat-big:hover { transform: translateY(-4px) scale(1.03); border-color: var(--accent); box-shadow: 0 10px 28px rgba(255,107,74,0.2); }
+  .stat-big:hover::before { top: -20%; right: -20%; opacity: 0.3; }
+  .stat-big .sb-num { font-size: 26px; font-weight: 900; color: var(--accent); position: relative; z-index: 1; }
+  .stat-big .sb-lbl { font-size: 11px; color: var(--text-soft); font-weight: 600; margin-top: 2px; position: relative; z-index: 1; }
+  .stat-big .sb-ico { font-size: 20px; margin-bottom: 4px; display: block; position: relative; z-index: 1; }
+  .service-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; padding: 16px; margin-bottom: 12px;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative; overflow: hidden;
+    cursor: pointer;
+  }
+  .service-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 4px; background: linear-gradient(180deg, var(--accent), var(--gold));
+    transform: scaleY(0); transform-origin: top; transition: transform 0.3s;
+  }
+  .service-card:hover::before { transform: scaleY(1); }
+  .service-card:hover { transform: translateX(6px); border-color: var(--accent); box-shadow: 0 8px 24px rgba(255,107,74,0.15); }
+  .service-ico { font-size: 28px; margin-bottom: 8px; display: block; }
+  .service-name { font-size: 15px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+  .service-desc { font-size: 12px; color: var(--text-soft); line-height: 1.5; }
+  .service-tools { font-size: 10px; color: var(--accent); font-weight: 700; margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .service-tools span { background: rgba(255,107,74,0.1); padding: 3px 8px; border-radius: 8px; }
+  .guarantee-card {
+    background: linear-gradient(135deg, rgba(37,211,102,0.08), rgba(37,211,102,0.03));
+    border: 1px solid rgba(37,211,102,0.25);
+    border-radius: 14px; padding: 14px; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 12px;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .guarantee-card:hover { transform: translateX(4px) scale(1.01); box-shadow: 0 6px 18px rgba(37,211,102,0.15); }
+  .guarantee-ico { font-size: 24px; flex-shrink: 0; }
+  .guarantee-title { font-size: 13px; font-weight: 700; color: var(--text); }
+  .guarantee-desc { font-size: 11px; color: var(--text-soft); margin-top: 2px; line-height: 1.4; }
+  .news-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 14px; margin-bottom: 10px;
+    position: relative; overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+  }
+  .news-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 8px 20px rgba(255,107,74,0.12); }
+  .news-tag {
+    display: inline-block; font-size: 9px; font-weight: 700;
+    color: var(--accent); background: rgba(255,107,74,0.1);
+    padding: 3px 8px; border-radius: 8px; margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+  .news-title { font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+  .news-desc { font-size: 12px; color: var(--text-soft); line-height: 1.5; }
+  .contact-card {
+    background: var(--bg-soft); border: 1px solid var(--border);
+    border-radius: 14px; padding: 12px 14px; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 12px;
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+  .contact-card:hover { border-color: var(--accent); transform: translateX(4px); }
+  .contact-ico { font-size: 20px; }
+  .contact-lbl { font-size: 10px; color: var(--text-soft); font-weight: 600; }
+  .contact-val { font-size: 13px; color: var(--text); font-weight: 700; margin-top: 1px; }
+  .sticker-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 12px; }
+  .sticker {
+    aspect-ratio: 1; border-radius: 12px;
+    background: var(--bg-soft); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .sticker:hover { transform: scale(1.15) rotate(8deg); border-color: var(--accent); background: var(--card); }
+  .sticker:active { transform: scale(0.9); }
+  .palette-row { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 14px; padding-bottom: 4px; }
+  .palette-row::-webkit-scrollbar { display: none; }
+  .palette {
+    flex-shrink: 0; display: flex; gap: 3px;
+    padding: 6px; background: var(--bg-soft);
+    border: 1.5px solid var(--border); border-radius: 12px;
+    cursor: pointer; transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .palette:hover { transform: translateY(-3px) scale(1.04); border-color: var(--accent); }
+  .palette-color { width: 22px; height: 22px; border-radius: 6px; }
+  .font-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .font-item {
+    padding: 12px 14px; background: var(--bg-soft);
+    border: 1.5px solid var(--border); border-radius: 12px;
+    cursor: pointer; transition: all 0.3s;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .font-item:hover { border-color: var(--accent); transform: translateX(4px); }
+  .font-item.active { border-color: var(--accent); background: rgba(255,107,74,0.06); }
+  .font-preview { font-size: 16px; color: var(--text); font-weight: 700; }
+  .font-name { font-size: 11px; color: var(--text-soft); }
+  .section-divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); margin: 16px 0; }
+  .discount-box { display: flex; gap: 8px; margin-bottom: 12px; }
+  .discount-box input {
+    flex: 1; padding: 12px 14px;
+    border: 1.5px solid var(--border); border-radius: 12px;
+    background: var(--bg-soft); color: var(--text);
+    font-size: 13px; font-family: inherit; outline: none;
+    transition: all 0.2s;
+  }
+  .discount-box input:focus { border-color: var(--accent); }
+  .discount-apply {
+    padding: 12px 18px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff; border: none; border-radius: 12px;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+    font-family: inherit;
+    transition: all 0.25s;
+  }
+  .discount-apply:active { transform: scale(0.95); }
+  .social-row { display: flex; gap: 10px; justify-content: center; margin: 14px 0; }
+  .social-btn {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--bg-soft); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .social-btn:hover { transform: translateY(-4px) rotate(8deg); border-color: var(--accent); box-shadow: 0 6px 16px rgba(255,107,74,0.2); }
+  .award-card {
+    background: linear-gradient(135deg, rgba(245,185,66,0.12), rgba(245,185,66,0.04));
+    border: 1px solid rgba(245,185,66,0.35);
+    border-radius: 16px; padding: 16px; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 14px;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .award-card:hover { transform: translateY(-3px) scale(1.01); box-shadow: 0 8px 24px rgba(245,185,66,0.25); }
+  .award-ico { font-size: 30px; }
+  .award-name { font-size: 14px; font-weight: 800; color: var(--text); }
+  .award-org { font-size: 11px; color: var(--gold); font-weight: 700; margin-top: 2px; }
+  .team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+  .team-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 14px; text-align: center;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .team-card:hover { transform: translateY(-4px) scale(1.02); border-color: var(--accent); box-shadow: 0 10px 28px rgba(255,107,74,0.18); }
+  .team-avatar {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; color: #fff; margin: 0 auto 10px;
+    font-weight: 900;
+    box-shadow: 0 6px 16px rgba(255,107,74,0.35);
+  }
+  .team-name { font-size: 13px; font-weight: 800; color: var(--text); }
+  .team-role { font-size: 11px; color: var(--accent); font-weight: 600; margin-top: 2px; }
+  .team-desc { font-size: 10px; color: var(--text-soft); margin-top: 4px; line-height: 1.4; }
+  .template-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+  .template-card {
+    aspect-ratio: 1; border-radius: 16px;
+    background: linear-gradient(135deg, #1a1a2e, #2a2a45);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 6px; cursor: pointer; position: relative; overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 1px solid var(--border);
+  }
+  .template-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .template-card:hover::before { opacity: 0.15; }
+  .template-card:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 10px 28px rgba(255,107,74,0.25); }
+  .template-ico { font-size: 32px; position: relative; z-index: 1; }
+  .template-name { font-size: 11px; font-weight: 700; color: #fff; position: relative; z-index: 1; }
+  .ba-container {
+    position: relative; width: 100%; height: 200px;
+    border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--border); margin-bottom: 14px;
+    cursor: ew-resize;
+    user-select: none;
+  }
+  .ba-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ba-after { clip-path: inset(0 0 0 50%); }
+  .ba-divider {
+    position: absolute; top: 0; bottom: 0; left: 50%;
+    width: 3px; background: #fff;
+    box-shadow: 0 0 12px rgba(0,0,0,0.5);
+    cursor: ew-resize;
+  }
+  .ba-handle {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 36px; height: 36px; border-radius: 50%;
+    background: #fff; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    font-size: 14px; color: #1a1a2e; font-weight: 900;
+  }
+  .ba-label {
+    position: absolute; top: 12px;
+    background: rgba(0,0,0,0.6); color: #fff;
+    padding: 4px 10px; border-radius: 12px;
+    font-size: 10px; font-weight: 700; letter-spacing: 1px;
+    backdrop-filter: blur(6px);
+  }
+  .ba-label.before { left: 12px; }
+  .ba-label.after { right: 12px; }
+</style>
+</head>
+<body>
+
+<div class="phone" id="phone">
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="aurora">
+    <div class="aurora-blob b1"></div>
+    <div class="aurora-blob b2"></div>
+    <div class="aurora-blob b3"></div>
+  </div>
+  <div class="splash" id="splash">
+    <div class="splash-logo">MYS</div>
+    <div class="splash-sub">ENTERPRISES</div>
+    <div class="splash-loader"></div>
+  </div>
+  <div class="status-bar">
+    <span>9:41</span>
+    <div class="icons"><span></span><span></span><span></span></div>
+  </div>
+  <div class="content">
+
+    <!-- SCREEN 10: HOME -->
+    <div class="screen active" id="screen10">
+      <div class="header-row">
+        <button class="back-btn" onclick="showToast('🏠 Welcome to MYS')">‹</button>
+        <div style="display:flex;gap:8px;">
+          <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+          <button class="icon-btn" onclick="goTo(9)">🔔</button>
+        </div>
+      </div>
+      <div class="title">MYS <span class="grad">Enterprises</span></div>
+      <div class="subtitle">Creative & Design Hub — Available for Projects</div>
+      <div class="hero-card">
+        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&q=80" alt="Hero">
+        <div class="hero-badge">💎 Design That Inspires</div>
+      </div>
+      <div class="stat-big-grid">
+        <div class="stat-big"><span class="sb-ico">🎨</span><div class="sb-num" data-target="2500">0</div><div class="sb-lbl">Projects Done</div></div>
+        <div class="stat-big"><span class="sb-ico">😊</span><div class="sb-num" data-target="1200">0</div><div class="sb-lbl">Happy Clients</div></div>
+        <div class="stat-big"><span class="sb-ico">💻</span><div class="sb-num" data-target="45">0</div><div class="sb-lbl">Software Titles</div></div>
+        <div class="stat-big"><span class="sb-ico">⭐</span><div class="sb-num" data-target="5.0" data-suffix="★">0</div><div class="sb-lbl">Client Rating</div></div>
+      </div>
+      <div class="marquee">
+        <div class="marquee-track">
+          <span class="marquee-item">CorelDRAW</span><span class="marquee-item">Photoshop</span><span class="marquee-item">MatrixGold</span><span class="marquee-item">Rhino 7</span><span class="marquee-item">Blender</span><span class="marquee-item">Illustrator</span><span class="marquee-item">AutoCAD</span><span class="marquee-item">Premiere Pro</span><span class="marquee-item">After Effects</span><span class="marquee-item">Figma</span><span class="marquee-item">ZBrush</span><span class="marquee-item">CorelDRAW</span><span class="marquee-item">Photoshop</span><span class="marquee-item">MatrixGold</span><span class="marquee-item">Rhino 7</span><span class="marquee-item">Blender</span><span class="marquee-item">Illustrator</span><span class="marquee-item">AutoCAD</span>
+        </div>
+      </div>
+      <div class="section-head"><div class="section-title">What We Do</div><a class="section-link" onclick="goTo(11)">All Services →</a></div>
+      <div class="service-card" onclick="goTo(1)"><span class="service-ico">🎨</span><div class="service-name">Graphic Design</div><div class="service-desc">Logos, branding, vector art with CorelDRAW & Photoshop.</div><div class="service-tools"><span>CorelDRAW</span><span>Photoshop</span></div></div>
+      <div class="service-card" onclick="goTo(1)"><span class="service-ico">💎</span><div class="service-name">MatrixGold CAD</div><div class="service-desc">Advanced parametric jewelry design & 3D models.</div><div class="service-tools"><span>MatrixGold</span><span>Matrix 9</span></div></div>
+      <div class="service-card" onclick="goTo(1)"><span class="service-ico">🔷</span><div class="service-name">Rhino 3D</div><div class="service-desc">Complex surface modeling & photorealistic rendering.</div><div class="service-tools"><span>Rhino 7</span><span>Blender</span></div></div>
+      <div class="service-card" onclick="goTo(1)"><span class="service-ico">🌐</span><div class="service-name">Web & Digital</div><div class="service-desc">Website design & digital branding for your business.</div><div class="service-tools"><span>Figma</span><span>HTML/CSS</span></div></div>
+      <div class="section-divider"></div>
+      <div class="section-head"><div class="section-title">Why Choose Us</div></div>
+      <div class="guarantee-card"><span class="guarantee-ico">⚡</span><div><div class="guarantee-title">Lightning Fast Delivery</div><div class="guarantee-desc">Quick turnaround without compromising quality.</div></div></div>
+      <div class="guarantee-card"><span class="guarantee-ico">✅</span><div><div class="guarantee-title">100% Genuine Software</div><div class="guarantee-desc">Safe, reliable, and verified software sources.</div></div></div>
+      <div class="guarantee-card"><span class="guarantee-ico">🕐</span><div><div class="guarantee-title">24/7 Support</div><div class="guarantee-desc">Always available via WhatsApp, call, or email.</div></div></div>
+      <div class="guarantee-card"><span class="guarantee-ico">👨‍🎨</span><div><div class="guarantee-title">Expert Team</div><div class="guarantee-desc">15+ years of experience in design and 3D CAD.</div></div></div>
+      <div class="section-divider"></div>
+      <div class="section-head"><div class="section-title">Latest News</div><a class="section-link" onclick="goTo(9)">All →</a></div>
+      <div class="news-card" onclick="showToast('📰 Reading article...')"><div class="news-tag">ANNOUNCEMENT</div><div class="news-title">New MatrixGold 2026 Release</div><div class="news-desc">Latest version with enhanced parametric tools and improved rendering.</div></div>
+      <div class="news-card" onclick="showToast('📰 Reading article...')"><div class="news-tag">MILESTONE</div><div class="news-title">Crossed 2500+ Projects This Year</div><div class="news-desc">Thank you to all our clients for the continued trust and support.</div></div>
+      <div class="news-card" onclick="showToast('📰 Reading article...')"><div class="news-tag">OFFER</div><div class="news-title">Special Discount on Bundles</div><div class="news-desc">Limited time offer on CorelDRAW + Photoshop combo package.</div></div>
+      <div class="section-divider"></div>
+      <div class="section-head"><div class="section-title">Contact Info</div></div>
+      <div class="contact-card" onclick="window.location.href='tel:03128609955'"><span class="contact-ico">📞</span><div><div class="contact-lbl">PHONE</div><div class="contact-val">0312-8609955</div></div></div>
+      <div class="contact-card" onclick="window.open('https://wa.me/923128609955','_blank')"><span class="contact-ico">💬</span><div><div class="contact-lbl">WHATSAPP</div><div class="contact-val">0312-8609955</div></div></div>
+      <div class="contact-card" onclick="window.location.href='mailto:myaseensaddiquimys@gmail.com'"><span class="contact-ico">📧</span><div><div class="contact-lbl">EMAIL</div><div class="contact-val">myaseensaddiquimys@gmail.com</div></div></div>
+      <div class="social-row">
+        <div class="social-btn" onclick="showToast('📘 Facebook')">📘</div>
+        <div class="social-btn" onclick="showToast('📷 Instagram')">📷</div>
+        <div class="social-btn" onclick="showToast('🎵 TikTok')">🎵</div>
+        <div class="social-btn" onclick="showToast('💼 LinkedIn')">💼</div>
+      </div>
+      <button class="primary-btn" onclick="goTo(1)">🎨 Start Creating</button>
+    </div>
+
+    <!-- SCREEN 1: CREATE -->
+    <div class="screen" id="screen1">
+      <div class="header-row">
+        <button class="back-btn" onclick="goTo(10)">‹</button>
+        <div style="display:flex;gap:8px;">
+          <button class="glass-btn" onclick="toggleTheme()" id="themeBtn2">🌙</button>
+          <button class="glass-btn" onclick="goTo(4)"><span class="spark">✦</span> Live</button>
+        </div>
+      </div>
+      <div class="title">Create Your <span class="grad">Design</span></div>
+      <div class="subtitle">Let's plan your perfect project</div>
+      <div class="hero-card">
+        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&q=80" alt="Design">
+        <div class="hero-badge">💎 MYS Enterprises</div>
+      </div>
+      <div class="option-row" onclick="openServiceModal()">
+        <div class="option-left"><span class="icon">📍</span><span>Service</span></div>
+        <div class="option-right"><span id="serviceLabel">Select Service</span><span class="arrow">›</span></div>
+      </div>
+      <div class="pills-row">
+        <div class="pills-label">👥 Type</div>
+        <button class="pill active" onclick="selectPill(this)">Logo</button>
+        <button class="pill" onclick="selectPill(this)">Jewelry CAD</button>
+        <button class="pill" onclick="selectPill(this)">Social Post</button>
+        <button class="pill" onclick="selectPill(this)">3D Model</button>
+      </div>
+      <div class="option-row" onclick="showToast('📅 Delivery: 3–7 Days')">
+        <div class="option-left"><span class="icon">📅</span><span>Delivery</span></div>
+        <div class="option-right"><span>3 – 7 Days</span><span class="arrow">›</span></div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-top"><div class="pills-label">💰 Budget</div><div class="slider-val" id="budgetVal">PKR 1,500 – PKR 15,000</div></div>
+        <input type="range" min="1500" max="50000" value="5000" step="500" id="budgetSlider" oninput="updateBudget(this.value)">
+      </div>
+      <div class="pills-row" style="margin-bottom: 18px;">
+        <div class="pills-label">✦ Style</div>
+        <button class="pill active" onclick="selectPill(this)">Luxury</button>
+        <button class="pill" onclick="selectPill(this)">Minimal</button>
+        <button class="pill" onclick="selectPill(this)">Modern</button>
+        <button class="pill add-btn" onclick="showToast('✨ More styles coming')">+</button>
+      </div>
+      <div class="discount-box">
+        <input type="text" id="discountCode" placeholder="Enter promo code (MYS10)">
+        <button class="discount-apply" onclick="applyDiscount()">Apply</button>
+      </div>
+      <button class="primary-btn" onclick="goTo(2)">✦ Generate My Design</button>
+    </div>
+
+    <!-- SCREEN 2: PLAN -->
+    <div class="screen" id="screen2">
+      <div class="banner">
+        <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&q=80" alt="Design Preview">
+        <div class="banner-actions">
+          <button class="banner-circle" onclick="goTo(1)">‹</button>
+          <div style="display:flex;gap:8px;">
+            <button class="banner-circle" onclick="showToast('🔖 Bookmarked')">🔖</button>
+            <button class="banner-circle" onclick="goTo(4)">🎨</button>
+          </div>
+        </div>
+      </div>
+      <div class="sheet">
+        <div class="sheet-title">Your Design Plan</div>
+        <div class="sheet-sub" id="planSub">3 Concepts • 3 Steps • Quote on WhatsApp</div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="ico">📅</div><div class="val">3–7 Days</div><div class="lbl">Delivery</div></div>
+          <div class="stat-card"><div class="ico">📍</div><div class="val" id="statTool">CorelDRAW</div><div class="lbl">Tool</div></div>
+          <div class="stat-card"><div class="ico">👥</div><div class="val">Unlimited</div><div class="lbl">Revisions</div></div>
+        </div>
+        <div class="section-head"><div class="section-title">Your Daily Plan</div><a class="section-link" onclick="goTo(4)">🎨 Live Editor</a></div>
+        <div class="timeline">
+          <div class="timeline-item"><div class="timeline-badge">Day 1</div><img class="timeline-thumb" src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=200&q=80" alt=""><div class="timeline-info"><div class="timeline-name">Concept Sketch</div><div class="timeline-time">🕐 9:00 AM – 11:00 AM</div></div><span class="timeline-arrow">›</span></div>
+          <div class="timeline-item"><div class="timeline-badge secondary">Day 2</div><img class="timeline-thumb" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=200&q=80" alt=""><div class="timeline-info"><div class="timeline-name">3D Modeling</div><div class="timeline-time">🕐 12:00 PM – 2:00 PM</div></div><span class="timeline-arrow">›</span></div>
+          <div class="timeline-item"><div class="timeline-badge secondary">Day 3</div><img class="timeline-thumb" src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=200&q=80" alt=""><div class="timeline-info"><div class="timeline-name">Rendering & Final</div><div class="timeline-time">🕐 5:00 PM – 7:00 PM</div></div><span class="timeline-arrow">›</span></div>
+        </div>
+        <button class="primary-btn" style="margin-top: 14px;" onclick="goTo(3)">View Full Plan</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: CUSTOMIZE -->
+    <div class="screen" id="screen3">
+      <div class="top-nav"><button class="back-btn" onclick="goTo(2)">‹</button><div class="top-nav-title">Customize Design</div><button class="save-trip-btn" onclick="saveProject()">Save</button></div>
+      <div class="section-title" style="margin-bottom: 10px;">Your Plan</div>
+      <div class="plan-list" id="planList">
+        <div class="plan-item active" onclick="selectPlan(this)"><img class="plan-thumb" src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=200&q=80" alt=""><div class="plan-info"><div class="plan-name">Concept Sketch</div><div class="plan-meta">🕐 9:00 AM – 11:00 AM</div></div><span class="drag-handle">☰</span></div>
+        <div class="plan-item" onclick="selectPlan(this)"><img class="plan-thumb" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=200&q=80" alt=""><div class="plan-info"><div class="plan-name">3D Modeling</div><div class="plan-meta">🕐 12:00 PM – 2:00 PM</div></div><span class="drag-handle">☰</span></div>
+        <div class="plan-item" onclick="selectPlan(this)"><img class="plan-thumb" src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=200&q=80" alt=""><div class="plan-info"><div class="plan-name">Rendering & Final</div><div class="plan-meta">🕐 5:00 PM – 7:00 PM</div></div><span class="drag-handle">☰</span></div>
+      </div>
+      <button class="add-activity" onclick="addStep()">+ Add Step</button>
+      <div class="section-title" style="margin-bottom: 10px;">Quick Actions</div>
+      <div class="quick-actions">
+        <button class="quick-btn" onclick="quickReplace()"><span class="q-ico">🔄</span><span class="q-lbl">Replace</span></button>
+        <button class="quick-btn" onclick="quickRemove()"><span class="q-ico">🗑</span><span class="q-lbl">Remove</span></button>
+        <button class="quick-btn" onclick="quickReorder()"><span class="q-ico">⇅</span><span class="q-lbl">Reorder</span></button>
+        <button class="quick-btn" onclick="goTo(4)"><span class="q-ico">🎨</span><span class="q-lbl">Design</span></button>
+      </div>
+      <div class="section-title" style="margin-bottom: 10px;">Payment Method</div>
+      <div class="pay-grid">
+        <div class="pay-card active" onclick="selectPay(this)">EasyPaisa</div>
+        <div class="pay-card" onclick="selectPay(this)">JazzCash</div>
+        <div class="pay-card" onclick="selectPay(this)">Bank</div>
+        <div class="pay-card" onclick="selectPay(this)">PayPal</div>
+        <div class="pay-card" onclick="selectPay(this)">Crypto</div>
+        <div class="pay-card" onclick="selectPay(this)">Cash</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-head">💳 Project Summary</div>
+        <div class="summary-row"><span>Steps</span><span class="val" id="summarySteps">3 Steps</span></div>
+        <div class="summary-row"><span>Service</span><span class="val" id="summaryService">Logo Design</span></div>
+        <div class="wa-price-note">📲 Final price will be confirmed on WhatsApp. Tap the button below to send your order.</div>
+      </div>
+      <button class="primary-btn" onclick="openWaModal()">📱 Send Order on WhatsApp</button>
+    </div>
+
+    <!-- SCREEN 4: LIVE EDITOR -->
+    <div class="screen" id="screen4">
+      <div class="top-nav"><button class="back-btn" onclick="goTo(1)">‹</button><div class="top-nav-title">Live Design Studio</div><button class="save-trip-btn" onclick="downloadCanvas()">💾 Save PNG</button></div>
+      <div class="editor-wrap">
+        <canvas id="liveCanvas" width="340" height="340"></canvas>
+        <div class="editor-tools">
+          <button class="ed-btn" onclick="addEdText()">📝 Text</button>
+          <button class="ed-btn" onclick="addEdRing()">💎 Ring</button>
+          <button class="ed-btn" onclick="addEdStar()">✦ Star</button>
+          <button class="ed-btn" onclick="addEdCircle()">⬤ Circle</button>
+          <button class="ed-btn" onclick="rotateSelected()">↻ Rotate</button>
+          <button class="ed-btn" onclick="changeColor()">🎨 Color</button>
+          <button class="ed-btn" onclick="deleteSelected()">🗑 Delete</button>
+          <button class="ed-btn" onclick="clearCanvas()">🧹 Clear</button>
+        </div>
+      </div>
+      <div class="section-head"><div class="section-title">Stickers</div></div>
+      <div class="sticker-grid">
+        <div class="sticker" onclick="addSticker('💎')">💎</div>
+        <div class="sticker" onclick="addSticker('👑')">👑</div>
+        <div class="sticker" onclick="addSticker('✨')">✨</div>
+        <div class="sticker" onclick="addSticker('🔥')">🔥</div>
+        <div class="sticker" onclick="addSticker('⭐')">⭐</div>
+        <div class="sticker" onclick="addSticker('💍')">💍</div>
+        <div class="sticker" onclick="addSticker('🎨')">🎨</div>
+        <div class="sticker" onclick="addSticker('📿')">📿</div>
+        <div class="sticker" onclick="addSticker('💫')">💫</div>
+        <div class="sticker" onclick="addSticker('🌈')">🌈</div>
+      </div>
+      <div class="section-head"><div class="section-title">Color Palettes</div></div>
+      <div class="palette-row">
+        <div class="palette" onclick="applyPalette('#ff6b4a')"><div class="palette-color" style="background:#ff6b4a"></div><div class="palette-color" style="background:#ff5a36"></div><div class="palette-color" style="background:#ffb84a"></div></div>
+        <div class="palette" onclick="applyPalette('#1a1a2e')"><div class="palette-color" style="background:#1a1a2e"></div><div class="palette-color" style="background:#2a2a45"></div><div class="palette-color" style="background:#f5b942"></div></div>
+        <div class="palette" onclick="applyPalette('#4ecdc4')"><div class="palette-color" style="background:#4ecdc4"></div><div class="palette-color" style="background:#1a8a8a"></div><div class="palette-color" style="background:#ffffff"></div></div>
+        <div class="palette" onclick="applyPalette('#9b59b6')"><div class="palette-color" style="background:#9b59b6"></div><div class="palette-color" style="background:#6c3483"></div><div class="palette-color" style="background:#f5b942"></div></div>
+      </div>
+      <div class="section-head"><div class="section-title">Fonts</div></div>
+      <div class="font-list">
+        <div class="font-item active" onclick="selectFont(this, 'Inter')"><div class="font-preview" style="font-family:Inter,sans-serif;">MYS Enterprises</div><div class="font-name">Inter</div></div>
+        <div class="font-item" onclick="selectFont(this, 'Playfair Display')"><div class="font-preview" style="font-family:'Playfair Display',serif;">MYS Enterprises</div><div class="font-name">Playfair</div></div>
+        <div class="font-item" onclick="selectFont(this, 'Space Grotesk')"><div class="font-preview" style="font-family:'Space Grotesk',sans-serif;">MYS Enterprises</div><div class="font-name">Space Grotesk</div></div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-head">💡 How to use</div>
+        <div style="font-size:12px;color:var(--text-soft);line-height:1.7;">• Tap <b>+ Text / Ring / Star</b> to add items<br>• <b>Drag</b> any item to move it<br>• Tap an item to select, then use <b>Color / Rotate / Delete</b><br>• Press <b>Save PNG</b> to download your design</div>
+      </div>
+      <button class="primary-btn" onclick="goTo(3)">➡️ Continue to Order</button>
+    </div>
+
+    <!-- SCREEN 5: GALLERY -->
+    <div class="screen" id="screen5">
+      <div class="header-row"><button class="back-btn" onclick="goTo(10)">‹</button><div class="top-nav-title">Portfolio</div><button class="icon-btn" onclick="showToast('🔍 Search')">🔍</button></div>
+      <div class="title">Our <span class="grad">Work</span></div>
+      <div class="subtitle">Recent projects that inspire</div>
+      <div class="counter-grid">
+        <div class="counter-card"><div class="counter-num" data-target="2500">0</div><div class="counter-lbl">Projects</div></div>
+        <div class="counter-card"><div class="counter-num" data-target="1200">0</div><div class="counter-lbl">Happy Clients</div></div>
+        <div class="counter-card"><div class="counter-num" data-target="45">0</div><div class="counter-lbl">Software Titles</div></div>
+        <div class="counter-card"><div class="counter-num" data-target="5.0">0</div><div class="counter-lbl">Rating ★</div></div>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-card" onclick="showToast('💎 Diamond Solitaire Ring')"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&q=80" alt=""><div class="gallery-info"><div class="gallery-name">Diamond Ring</div><div class="gallery-tag">MatrixGold CAD</div></div></div>
+        <div class="gallery-card" onclick="showToast('💍 Luxury Brand Identity')"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400&q=80" alt=""><div class="gallery-info"><div class="gallery-name">Luxury Brand</div><div class="gallery-tag">Graphic Design</div></div></div>
+        <div class="gallery-card" onclick="showToast('📦 Complex Ring Structure')"><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&q=80" alt=""><div class="gallery-info"><div class="gallery-name">Ring Structure</div><div class="gallery-tag">Rhino 3D</div></div></div>
+        <div class="gallery-card" onclick="showToast('🎨 Custom Logo Design')"><img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&q=80" alt=""><div class="gallery-info"><div class="gallery-name">Custom Logo</div><div class="gallery-tag">CorelDRAW</div></div></div>
+        <div class="gallery-card" onclick="showToast('📿 Pendant Collection')"><img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=400&q=80" alt=""><div class="gallery-info"><div class="gallery-name">Pendant Set</div><div class="gallery-tag">Jewelry CAD</div></div></div>
+        <div class="gallery-card" onclick="showToast('📸 Photo Retouching')"><img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=400&q=80" alt=""><div class="gallery-info"><div class="gallery-name">Photo Edit</div><div class="gallery-tag">Photoshop</div></div></div>
+      </div>
+      <button class="primary-btn" onclick="goTo(1)">🎨 Start Your Project</button>
+    </div>
+
+    <!-- SCREEN 6: REVIEWS -->
+    <div class="screen" id="screen6">
+      <div class="header-row"><button class="back-btn" onclick="goTo(10)">‹</button><div class="top-nav-title">Client Reviews</div><button class="icon-btn" onclick="showToast('⭐ 5.0 Average')">⭐</button></div>
+      <div class="title">What Clients <span class="grad">Say</span></div>
+      <div class="subtitle">5.0 ★ based on 1200+ verified reviews</div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">"Outstanding quality and lightning-fast delivery. The 3D jewelry CAD work exceeded our expectations completely."</div><div class="review-author">— Ahmed Khan, Jewelry Business Owner</div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">"Best decision for our brand. The logo and identity work was world-class. They understood our vision perfectly."</div><div class="review-author">— Sarah Malik, Creative Director</div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">"Got all the software I needed at great prices. Reliable, fast, and professional service every single time."</div><div class="review-author">— Hassan Raza, Freelance Designer</div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">"Amazing experience working with MYS Enterprises. The MatrixGold files were production-ready and saved us weeks."</div><div class="review-author">— Muhammad Ali, CAD Engineer</div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">"Fast response, great pricing, and exceptional quality. The Photoshop work on our product photos was outstanding."</div><div class="review-author">— Fatima Sheikh, E-commerce Owner</div></div>
+    </div>
+
+    <!-- SCREEN 7: PRICING -->
+    <div class="screen" id="screen7">
+      <div class="header-row"><button class="back-btn" onclick="goTo(10)">‹</button><div class="top-nav-title">Pricing Plans</div><button class="icon-btn" onclick="showToast('💡 Custom quote on WhatsApp')">💡</button></div>
+      <div class="title">Simple <span class="grad">Pricing</span></div>
+      <div class="subtitle">Choose the plan that fits your needs</div>
+      <div class="price-card"><div class="price-name">Starter</div><div class="price-amount">PKR 3,000 <small>onwards</small></div><div class="price-feat">1 Design Concept</div><div class="price-feat">2 Revisions</div><div class="price-feat">Standard Files</div><div class="price-feat">3-Day Delivery</div></div>
+      <div class="price-card featured"><div class="price-badge">MOST POPULAR</div><div class="price-name">Professional</div><div class="price-amount">PKR 7,500 <small>onwards</small></div><div class="price-feat">3 Design Concepts</div><div class="price-feat">Unlimited Revisions</div><div class="price-feat">All File Formats</div><div class="price-feat">Priority Delivery</div><div class="price-feat">3D Preview</div></div>
+      <div class="price-card"><div class="price-name">Enterprise</div><div class="price-amount">Custom <small>quote</small></div><div class="price-feat">Everything in Pro</div><div class="price-feat">Dedicated Manager</div><div class="price-feat">Bulk Projects</div><div class="price-feat">Custom Software</div></div>
+      <button class="primary-btn" onclick="openWaModal()">📱 Get Custom Quote</button>
+    </div>
+
+    <!-- SCREEN 8: FAQ -->
+    <div class="screen" id="screen8">
+      <div class="header-row"><button class="back-btn" onclick="goTo(10)">‹</button><div class="top-nav-title">FAQ</div><button class="icon-btn" onclick="showToast('❓ Ask on WhatsApp')">❓</button></div>
+      <div class="title">Common <span class="grad">Questions</span></div>
+      <div class="subtitle">Everything you need to know</div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">What services do you offer? <span class="faq-arrow">▾</span></div><div class="faq-a">We offer Graphic Design, 3D Jewelry CAD (MatrixGold, Rhino), Photo Retouching, Vector Art, and Web Design. We also provide premium software like CorelDRAW, Photoshop, MatrixGold, Rhino 7, and more.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">How long does a project take? <span class="faq-arrow">▾</span></div><div class="faq-a">Timeline depends on the project scope. Simple designs take 1-2 days, while complex 3D CAD projects can take 3-7 days. We always discuss and confirm the delivery timeline upfront.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Are the software genuine and safe? <span class="faq-arrow">▾</span></div><div class="faq-a">Absolutely. All software we provide is 100% safe, verified, and reliable. We test everything before delivery and provide installation support.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Do you offer custom software requests? <span class="faq-arrow">▾</span></div><div class="faq-a">Yes! If you need a specific software or tool that we haven't listed, just contact us on WhatsApp. We'll try our best to source it for you.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">How can I contact you? <span class="faq-arrow">▾</span></div><div class="faq-a">The fastest way is WhatsApp: Chat Now. You can also call us at 0312-8609955 or email myaseensaddiquimys@gmail.com.</div></div>
+    </div>
+
+    <!-- SCREEN 9: ORDERS TRACKER -->
+    <div class="screen" id="screen9">
+      <div class="header-row"><button class="back-btn" onclick="goTo(10)">‹</button><div class="top-nav-title">Order Tracker</div><button class="icon-btn" onclick="showToast('🔄 Refreshed')">🔄</button></div>
+      <div class="title">Your <span class="grad">Order</span></div>
+      <div class="subtitle">Track your project progress</div>
+      <div class="summary-card">
+        <div class="summary-head">📦 Order #MYS-2026-001</div>
+        <div class="summary-row"><span>Service</span><span class="val">3D Jewelry CAD</span></div>
+        <div class="summary-row"><span>Status</span><span class="val" style="color:var(--accent);">In Progress</span></div>
+      </div>
+      <div class="tracker">
+        <div class="track-step done"><div class="track-dot">✓</div><div class="track-title">Order Received</div><div class="track-time">Today, 9:00 AM</div></div>
+        <div class="track-step done"><div class="track-dot">✓</div><div class="track-title">Concept Sketch</div><div class="track-time">Today, 11:00 AM</div></div>
+        <div class="track-step"><div class="track-dot">3</div><div class="track-title">3D Modeling</div><div class="track-time">In progress...</div></div>
+        <div class="track-step"><div class="track-dot">4</div><div class="track-title">Rendering & Final</div><div class="track-time">Pending</div></div>
+        <div class="track-step"><div class="track-dot">5</div><div class="track-title">Delivered</div><div class="track-time">Pending</div></div>
+      </div>
+      <button class="primary-btn" onclick="openWaModal()">📱 Message on WhatsApp</button>
+    </div>
+
+    <!-- SCREEN 11: ALL SERVICES -->
+    <div class="screen" id="screen11">
+      <div class="header-row"><button class="back-btn" onclick="goTo(10)">‹</button><div class="top-nav-title">All Services</div><button class="icon-btn" onclick="showToast('✨ 4 core services')">✨</button></div>
+      <div class="title">Our <span class="grad">Services</span></div>
+      <div class="subtitle">Professional design solutions</div>
+      <div class="service-card"><span class="service-ico">🎨</span><div class="service-name">Graphic Design</div><div class="service-desc">Logos, branding, vector art with CorelDRAW & Photoshop.</div><div class="service-tools"><span>CorelDRAW</span><span>Photoshop</span></div></div>
+      <div class="service-card"><span class="service-ico">💎</span><div class="service-name">MatrixGold CAD</div><div class="service-desc">Advanced parametric jewelry design & 3D models.</div><div class="service-tools"><span>MatrixGold</span><span>Matrix 9</span></div></div>
+      <div class="service-card"><span class="service-ico">🔷</span><div class="service-name">Rhino 3D</div><div class="service-desc">Complex surface modeling & photorealistic rendering.</div><div class="service-tools"><span>Rhino 7</span><span>Blender</span></div></div>
+      <div class="service-card"><span class="service-ico">🌐</span><div class="service-name">Web & Digital</div><div class="service-desc">Website design & digital branding for your business.</div><div class="service-tools"><span>Figma</span><span>HTML/CSS</span></div></div>
+      <div class="section-divider"></div>
+      <div class="section-head"><div class="section-title">Our Guarantees</div></div>
+      <div class="guarantee-card"><span class="guarantee-ico">💰</span><div><div class="guarantee-title">Money-Back Guarantee</div><div class="guarantee-desc">Full refund within 7 days — no questions asked.</div></div></div>
+      <div class="guarantee-card"><span class="guarantee-ico">✨</span><div><div class="guarantee-title">100% Original Work</div><div class="guarantee-desc">Every design is custom-made from scratch.</div></div></div>
+      <div class="guarantee-card"><span class="guarantee-ico">🔒</span><div><div class="guarantee-title">Data Privacy</div><div class="guarantee-desc">Your files and info are always safe.</div></div></div>
+      <div class="guarantee-card"><span class="guarantee-ico">🔄</span><div><div class="guarantee-title">Free Revisions</div><div class="guarantee-desc">We work until you're 100% happy.</div></div></div>
+      <button class="primary-btn" onclick="goTo(1)">🎨 Start Your Design</button>
+    </div>
+
+  </div>
+
+  <button class="fab" id="fab" onclick="openWaModal()">💬</button>
+  <div class="speed-dial" id="speedDial">
+    <div class="dial-item" onclick="showToast('📞 Calling...'); window.location.href='tel:03128609955'">📞</div>
+    <div class="dial-item" onclick="showToast('📧 Opening email...'); window.location.href='mailto:myaseensaddiquimys@gmail.com'">📧</div>
+    <div class="dial-item" onclick="goTo(5)">🎨</div>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="nav-item active" data-screen="10" onclick="navTo(this, 10)"><span class="n-ico">🏠</span>Home</button>
+    <button class="nav-item" data-screen="1" onclick="navTo(this, 1)"><span class="n-ico">🎨</span>Create</button>
+    <button class="nav-item" data-screen="5" onclick="navTo(this, 5)"><span class="n-ico">🖼️</span>Gallery</button>
+    <button class="nav-item" data-screen="7" onclick="navTo(this, 7)"><span class="n-ico">💎</span>Pricing</button>
+    <button class="nav-item" data-screen="8" onclick="navTo(this, 8)"><span class="n-ico">❓</span>FAQ<span class="badge"></span></button>
+  </div>
+
+  <div class="modal-overlay" id="serviceModal">
+    <div class="modal-sheet">
+      <h3>Select Service</h3>
+      <div class="service-opt" onclick="pickService(this, 'Logo Design', 'CorelDRAW / Photoshop')"><div><div class="s-name">Graphic Design / Logo</div><div style="font-size:11px;color:var(--text-soft);">CorelDRAW & Photoshop</div></div><div class="s-price">from PKR 3,000</div></div>
+      <div class="service-opt" onclick="pickService(this, 'Jewelry CAD', 'MatrixGold / Matrix 9')"><div><div class="s-name">3D Jewelry CAD</div><div style="font-size:11px;color:var(--text-soft);">MatrixGold parametric</div></div><div class="s-price">from PKR 8,000</div></div>
+      <div class="service-opt" onclick="pickService(this, 'Rhino 3D', 'Rhino 7 / Blender')"><div><div class="s-name">Rhino 3D Modeling</div><div style="font-size:11px;color:var(--text-soft);">Surface & rendering</div></div><div class="s-price">from PKR 6,000</div></div>
+      <div class="service-opt" onclick="pickService(this, 'Web & Digital', 'Website / Branding')"><div><div class="s-name">Web & Digital</div><div style="font-size:11px;color:var(--text-soft);">Website & branding</div></div><div class="s-price">from PKR 10,000</div></div>
+      <div class="modal-actions"><button class="btn-cancel" onclick="closeModal('serviceModal')">Cancel</button></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="waModal">
+    <div class="modal-sheet">
+      <h3>Send Order on WhatsApp</h3>
+      <input type="text" id="waName" placeholder="Your Name" oninput="updateWaPreview()">
+      <input type="text" id="waProject" placeholder="Project Type (e.g., Logo)" oninput="updateWaPreview()">
+      <input type="text" id="waBudget" placeholder="Budget (PKR)" oninput="updateWaPreview()">
+      <div style="font-size:11px;font-weight:700;color:var(--text-soft);margin-bottom:6px;">LIVE PREVIEW:</div>
+      <div class="wa-preview" id="waPreview">Select fields to preview...</div>
+      <div class="modal-actions"><button class="btn-cancel" onclick="closeModal('waModal')">Cancel</button><button class="btn-confirm" onclick="sendWa()">Send on WhatsApp →</button></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+setTimeout(() => { document.getElementById('splash').style.display = 'none'; }, 3000);
+function setProgress(p) { document.getElementById('progressFill').style.width = p + '%'; }
+document.querySelectorAll('.screen').forEach(s => { s.addEventListener('scroll', () => { const p = (s.scrollTop / (s.scrollHeight - s.clientHeight)) * 100; setProgress(Math.min(100, p || 0)); }); });
+let isDark = false;
+function toggleTheme() {
+  isDark = !isDark;
+  document.body.classList.toggle('dark', isDark);
+  document.getElementById('themeBtn').textContent = isDark ? '☀️' : '🌙';
+  document.getElementById('themeBtn2').textContent = isDark ? '☀️' : '🌙';
+  showToast(isDark ? '🌙 Dark mode' : '☀️ Light mode');
+}
+function goTo(n) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen' + n).classList.add('active');
+  setProgress(0);
+  if (n === 4) drawLive();
+  if (n === 5) animateCounters();
+  if (n === 10) animateHomeCounters();
+}
+function navTo(el, n) {
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  goTo(n);
+}
+let budgetPKR = 5000;
+let selectedService = { name: 'Logo Design', tool: 'CorelDRAW' };
+let discountApplied = false;
+function selectPill(btn) {
+  btn.parentElement.querySelectorAll('.pill').forEach(p => { if (!p.classList.contains('add-btn')) p.classList.remove('active'); });
+  btn.classList.add('active');
+}
+function updateBudget(v) {
+  budgetPKR = parseInt(v);
+  const max = Math.round(v * 1.5);
+  document.getElementById('budgetVal').textContent = 'PKR ' + parseInt(v).toLocaleString() + ' – PKR ' + max.toLocaleString();
+}
+function applyDiscount() {
+  const code = document.getElementById('discountCode').value.trim().toUpperCase();
+  if (code === 'MYS10') { discountApplied = true; showToast('🎉 10% discount applied!'); launchConfetti(); }
+  else if (code === '') { showToast('⚠️ Enter a code'); }
+  else { showToast('❌ Invalid code'); }
+}
+function openServiceModal() { document.getElementById('serviceModal').classList.add('show'); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+function pickService(el, name, tool) {
+  document.querySelectorAll('.service-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedService = { name, tool };
+  document.getElementById('serviceLabel').textContent = name;
+  document.getElementById('statTool').textContent = tool.split(' / ')[0];
+  document.getElementById('summaryService').textContent = name;
+  closeModal('serviceModal');
+  showToast('✅ ' + name + ' selected');
+}
+let selectedPlanIndex = 0;
+function selectPlan(el) {
+  document.querySelectorAll('.plan-item').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  selectedPlanIndex = [...document.querySelectorAll('.plan-item')].indexOf(el);
+}
+function addStep() {
+  const list = document.getElementById('planList');
+  const div = document.createElement('div');
+  div.className = 'plan-item';
+  div.onclick = function() { selectPlan(this); };
+  div.innerHTML = `<img class="plan-thumb" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=200&q=80" alt=""><div class="plan-info"><div class="plan-name">New Step ${list.children.length + 1}</div><div class="plan-meta">🕐 To be scheduled</div></div><span class="drag-handle">☰</span>`;
+  list.appendChild(div);
+  updateStepCount();
+  showToast('➕ Step added');
+}
+function quickRemove() {
+  const items = document.querySelectorAll('.plan-item');
+  if (items.length <= 1) { showToast('⚠️ Minimum 1 step'); return; }
+  items[selectedPlanIndex].remove();
+  selectedPlanIndex = 0;
+  updateStepCount();
+  showToast('🗑 Step removed');
+}
+function quickReplace() {
+  const items = document.querySelectorAll('.plan-item');
+  if (!items[selectedPlanIndex]) return;
+  items[selectedPlanIndex].querySelector('.plan-name').textContent = 'Revised Step ' + (selectedPlanIndex + 1);
+  showToast('🔄 Step replaced');
+}
+function quickReorder() {
+  const list = document.getElementById('planList');
+  if (list.children.length < 2) return;
+  list.appendChild(list.firstElementChild);
+  showToast('⇅ Reordered');
+}
+function updateStepCount() {
+  const count = document.querySelectorAll('.plan-item').length;
+  document.getElementById('summarySteps').textContent = count + ' Steps';
+}
+let selectedPay = 'EasyPaisa';
+function selectPay(el) {
+  document.querySelectorAll('.pay-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  selectedPay = el.textContent;
+}
+function saveProject() {
+  try { localStorage.setItem('mys_project', JSON.stringify({ service: selectedService, budget: budgetPKR, steps: document.querySelectorAll('.plan-item').length })); showToast('💾 Project saved!'); }
+  catch(e) { showToast('⚠️ Save failed'); }
+}
+function openWaModal() { document.getElementById('waModal').classList.add('show'); updateWaPreview(); }
+function updateWaPreview() {
+  const name = document.getElementById('waName').value || 'Client';
+  const project = document.getElementById('waProject').value || selectedService.name;
+  const budget = document.getElementById('waBudget').value || 'To be discussed';
+  document.getElementById('waPreview').textContent = `*New Order — MYS Enterprises*\n\n👤 Name: ${name}\n🎨 Project: ${project}\n💰 Budget: ${budget}\n💳 Payment: ${selectedPay}\n🛠 Tool: ${selectedService.tool}\n\n📌 Final price will be confirmed on WhatsApp.\n\n— Sent from MYS Design App`;
+}
+function sendWa() {
+  const name = document.getElementById('waName').value.trim() || 'Client';
+  const project = document.getElementById('waProject').value.trim() || selectedService.name;
+  const budget = document.getElementById('waBudget').value.trim() || 'To be discussed';
+  const msg = `*New Order — MYS Enterprises*%0A%0A` + `👤 *Name:* ${name}%0A` + `🎨 *Project:* ${project}%0A` + `💰 *Budget:* ${budget}%0A` + `💳 *Payment:* ${selectedPay}%0A` + `🛠 *Tool:* ${selectedService.tool}%0A%0A` + `📌 *Final price will be confirmed on WhatsApp.*%0A%0A` + `— Sent from MYS Design App`;
+  window.open(`https://wa.me/923128609955?text=${msg}`, '_blank');
+  closeModal('waModal');
+  launchConfetti();
+  playSound();
+  showToast('🎉 Opening WhatsApp...');
+}
+const liveCanvas = document.getElementById('liveCanvas');
+const lctx = liveCanvas.getContext('2d');
+let edElements = [];
+let edSelected = null;
+let edDragging = false;
+let edOffsetX = 0, edOffsetY = 0;
+let currentFont = 'Inter';
+function drawLive() {
+  lctx.fillStyle = '#ffffff';
+  lctx.fillRect(0, 0, liveCanvas.width, liveCanvas.height);
+  lctx.strokeStyle = '#f0f0f2';
+  lctx.lineWidth = 1;
+  for (let i = 0; i < liveCanvas.width; i += 20) {
+    lctx.beginPath(); lctx.moveTo(i, 0); lctx.lineTo(i, liveCanvas.height); lctx.stroke();
+    lctx.beginPath(); lctx.moveTo(0, i); lctx.lineTo(liveCanvas.width, i); lctx.stroke();
+  }
+  edElements.forEach(el => {
+    lctx.save();
+    if (el.type === 'text') {
+      lctx.fillStyle = el.color;
+      lctx.font = `bold ${el.size}px ${el.font || currentFont}, Arial`;
+      lctx.textAlign = 'center';
+      lctx.fillText(el.text, el.x, el.y);
+      el.w = lctx.measureText(el.text).width;
+      el.h = el.size;
+    } else if (el.type === 'ring') {
+      lctx.fillStyle = el.color;
+      lctx.beginPath(); lctx.arc(el.x, el.y, el.r, 0, Math.PI * 2); lctx.fill();
+      lctx.fillStyle = '#fff';
+      lctx.beginPath(); lctx.arc(el.x, el.y, el.r * 0.55, 0, Math.PI * 2); lctx.fill();
+      lctx.fillStyle = '#ffe680';
+      lctx.beginPath(); lctx.arc(el.x, el.y - el.r * 0.75, el.r * 0.28, 0, Math.PI * 2); lctx.fill();
+      el.w = el.r * 2; el.h = el.r * 2.3;
+    } else if (el.type === 'star') {
+      lctx.fillStyle = el.color;
+      drawStar(lctx, el.x, el.y, 5, el.r, el.r / 2);
+      el.w = el.r * 2; el.h = el.r * 2;
+    } else if (el.type === 'circle') {
+      lctx.fillStyle = el.color;
+      lctx.beginPath(); lctx.arc(el.x, el.y, el.r, 0, Math.PI * 2); lctx.fill();
+      el.w = el.r * 2; el.h = el.r * 2;
+    } else if (el.type === 'sticker') {
+      lctx.font = `${el.size}px Arial`;
+      lctx.textAlign = 'center';
+      lctx.textBaseline = 'middle';
+      lctx.fillText(el.emoji, el.x, el.y);
+      el.w = el.size; el.h = el.size;
+    }
+    lctx.restore();
+    if (edSelected === el) {
+      lctx.save();
+      lctx.strokeStyle = '#ff6b4a';
+      lctx.setLineDash([5, 3]);
+      lctx.lineWidth = 1.5;
+      const w = (el.w || 60) + 10;
+      const h = (el.h || 60) + 10;
+      lctx.strokeRect(el.x - w / 2, el.y - h / 2, w, h);
+      lctx.restore();
+    }
+  });
+}
+function drawStar(c, cx, cy, spikes, outer, inner) {
+  let rot = Math.PI / 2 * 3;
+  let step = Math.PI / spikes;
+  c.beginPath();
+  c.moveTo(cx, cy - outer);
+  for (let i = 0; i < spikes; i++) {
+    c.lineTo(cx + Math.cos(rot) * outer, cy + Math.sin(rot) * outer);
+    rot += step;
+    c.lineTo(cx + Math.cos(rot) * inner, cy + Math.sin(rot) * inner);
+    rot += step;
+  }
+  c.lineTo(cx, cy - outer);
+  c.closePath();
+  c.fill();
+}
+function addEdText() {
+  const text = prompt('Enter text:', 'MYS ENTERPRISES');
+  if (text) { edElements.push({ type: 'text', text, x: 170, y: 170, size: 22, color: '#1a1a2e', w: 0, h: 0, font: currentFont }); drawLive(); }
+}
+function addEdRing() { edElements.push({ type: 'ring', x: 170, y: 170, r: 40, color: '#ff6b4a', w: 80, h: 92 }); drawLive(); }
+function addEdStar() { edElements.push({ type: 'star', x: 170, y: 170, r: 35, color: '#ffb84a', w: 70, h: 70 }); drawLive(); }
+function addEdCircle() { edElements.push({ type: 'circle', x: 170, y: 170, r: 35, color: '#4ecdc4', w: 70, h: 70 }); drawLive(); }
+function addSticker(emoji) { edElements.push({ type: 'sticker', emoji, x: 170, y: 170, size: 60, w: 60, h: 60 }); drawLive(); showToast('✨ Sticker added'); }
+function applyPalette(color) { edElements.forEach(el => { if (el.color) el.color = color; }); drawLive(); showToast('🎨 Palette applied'); }
+function selectFont(el, font) {
+  document.querySelectorAll('.font-item').forEach(f => f.classList.remove('active'));
+  el.classList.add('active');
+  currentFont = font;
+  edElements.forEach(e => { if (e.type === 'text') e.font = font; });
+  drawLive();
+  showToast('🔤 Font: ' + font);
+}
+function rotateSelected() { if (!edSelected) { showToast('⚠️ Select an item first'); return; } edSelected.x = edSelected.x + 15; drawLive(); }
+function changeColor() {
+  if (!edSelected) { showToast('⚠️ Select an item first'); return; }
+  const colors = ['#ff6b4a', '#1a1a2e', '#f5b942', '#4ecdc4', '#e74c3c', '#9b59b6'];
+  const cur = colors.indexOf(edSelected.color);
+  edSelected.color = colors[(cur + 1) % colors.length];
+  drawLive();
+}
+function deleteSelected() { if (!edSelected) { showToast('⚠️ Select an item first'); return; } edElements = edElements.filter(e => e !== edSelected); edSelected = null; drawLive(); showToast('🗑 Deleted'); }
+function clearCanvas() { edElements = []; edSelected = null; drawLive(); showToast('🧹 Cleared'); }
+function downloadCanvas() { const url = liveCanvas.toDataURL('image/png'); const a = document.createElement('a'); a.href = url; a.download = 'MYS_Design_' + Date.now() + '.png'; a.click(); launchConfetti(); showToast('💾 PNG downloaded'); }
+function getEdCoords(e) {
+  const r = liveCanvas.getBoundingClientRect();
+  const sx = liveCanvas.width / r.width;
+  const sy = liveCanvas.height / r.height;
+  const cx = e.touches ? e.touches[0].clientX : e.clientX;
+  const cy = e.touches ? e.touches[0].clientY : e.clientY;
+  return { x: (cx - r.left) * sx, y: (cy - r.top) * sy };
+}
+function hitEd(x, y) {
+  for (let i = edElements.length - 1; i >= 0; i--) {
+    const el = edElements[i];
+    const w = (el.w || 60) / 2 + 8;
+    const h = (el.h || 60) / 2 + 8;
+    if (x >= el.x - w && x <= el.x + w && y >= el.y - h && y <= el.y + h) return el;
+  }
+  return null;
+}
+liveCanvas.addEventListener('mousedown', e => { const { x, y } = getEdCoords(e); const hit = hitEd(x, y); if (hit) { edSelected = hit; edDragging = true; edOffsetX = x - hit.x; edOffsetY = y - hit.y; } else edSelected = null; drawLive(); });
+liveCanvas.addEventListener('mousemove', e => { if (!edDragging || !edSelected) return; const { x, y } = getEdCoords(e); edSelected.x = x - edOffsetX; edSelected.y = y - edOffsetY; drawLive(); });
+liveCanvas.addEventListener('mouseup', () => { edDragging = false; });
+liveCanvas.addEventListener('touchstart', e => { e.preventDefault(); const { x, y } = getEdCoords(e); const hit = hitEd(x, y); if (hit) { edSelected = hit; edDragging = true; edOffsetX = x - hit.x; edOffsetY = y - hit.y; } else edSelected = null; drawLive(); }, { passive: false });
+liveCanvas.addEventListener('touchmove', e => { e.preventDefault(); if (!edDragging || !edSelected) return; const { x, y } = getEdCoords(e); edSelected.x = x - edOffsetX; edSelected.y = y - edOffsetY; drawLive(); }, { passive: false });
+liveCanvas.addEventListener('touchend', () => { edDragging = false; }, { passive: true });
+function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2000); }
+function animateCounters() {
+  document.querySelectorAll('.counter-num').forEach(el => {
+    const target = parseFloat(el.dataset.target);
+    const isFloat = target % 1 !== 0;
+    let current = 0;
+    const step = target / 40;
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) { current = target; clearInterval(timer); }
+      el.textContent = isFloat ? current.toFixed(1) : Math.floor(current).toLocaleString() + '+';
+    }, 25);
+  });
+}
+function animateHomeCounters() {
+  document.querySelectorAll('.stat-big .sb-num').forEach(el => {
+    const target = parseFloat(el.dataset.target);
+    const suffix = el.dataset.suffix || '+';
+    const isFloat = target % 1 !== 0;
+    let current = 0;
+    const step = target / 50;
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) { current = target; clearInterval(timer); }
+      el.textContent = isFloat ? current.toFixed(1) + suffix : Math.floor(current).toLocaleString() + suffix;
+    }, 20);
+  });
+}
+function toggleFaq(el) { el.classList.toggle('open'); }
+function launchConfetti() {
+  const colors = ['#ff6b4a', '#ffb84a', '#4ecdc4', '#25d366', '#9b59b6', '#e74c3c'];
+  for (let i = 0; i < 40; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.top = '-20px';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.animationDelay = Math.random() * 0.5 + 's';
+    c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3000);
+  }
+}
+function playSound() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.frequency.value = 800;
+    osc.frequency.exponentialRampToValueAtTime(1200, ctx.currentTime + 0.1);
+    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+    osc.start(); osc.stop(ctx.currentTime + 0.3);
+  } catch (e) {}
+}
+document.getElementById('fab').addEventListener('dblclick', () => { document.getElementById('speedDial').classList.toggle('open'); });
+drawLive();
+animateHomeCounters();
+</script>
+</body>
+</html>
