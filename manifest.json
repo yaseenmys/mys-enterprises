@@ -1,0 +1,18 @@
+{
+  "name": "MYS Enterprises — Design Studio",
+  "short_name": "MYS Studio",
+  "description": "Premium Graphic Design, 3D Jewelry CAD & Software Hub",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a1a2e",
+  "theme_color": "#ff6b4a",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
